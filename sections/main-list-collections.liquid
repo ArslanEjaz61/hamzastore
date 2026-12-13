@@ -1,0 +1,13 @@
+<section class="section">
+  <div class="container">
+    <h1>Collections</h1>
+    <div class="grid">
+      {% for collection in collections %}
+        <div class="card"><a href="{{ collection.url }}"><h3>{{ collection.title }}</h3></a></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Collections list", "settings": [] }
+{% endschema %}

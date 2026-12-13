@@ -1,0 +1,21 @@
+<section class="section">
+  <div class="container">
+    <h1>{{ 'general.search.title' | t }}</h1>
+    <form action="{{ routes.search_url }}" method="get">
+      <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}">
+      <button class="btn" type="submit">Search</button>
+    </form>
+    {% if search.performed %}
+      <div class="grid">
+        {% for item in search.results %}
+          <div class="card"><a href="{{ item.url }}"><h3>{{ item.title }}</h3></a></div>
+        {% else %}
+          <p>No results.</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{ "name": "Search", "settings": [] }
+{% endschema %}

@@ -1,0 +1,18 @@
+<section class="section">
+  <div class="container">
+    <h1>{{ collection.title }}</h1>
+    {% paginate collection.products by 24 %}
+      <div class="grid">
+        {% for product in collection.products %}
+          {% render 'product-card', product: product %}
+        {% else %}
+          <p>No products found.</p>
+        {% endfor %}
+      </div>
+      {{ paginate | default_pagination }}
+    {% endpaginate %}
+  </div>
+</section>
+{% schema %}
+{ "name": "Collection", "settings": [] }
+{% endschema %}

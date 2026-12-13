@@ -1,0 +1,21 @@
+<section class="section">
+  <div class="container">
+    <h2>{{ section.settings.title }}</h2>
+    <div class="grid">
+      {% assign col = section.settings.collection | default: collections.all %}
+      {% for product in col.products limit: 8 %}
+        {% render 'product-card', product: product %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Featured products" },
+    { "type": "collection", "id": "collection", "label": "Collection" }
+  ],
+  "presets": [{ "name": "Featured collection" }]
+}
+{% endschema %}

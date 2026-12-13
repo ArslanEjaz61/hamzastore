@@ -1,0 +1,17 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Hamza Store",
+    "theme_version": "0.1.0",
+    "theme_author": "Hamza Store",
+    "theme_documentation_url": "https://github.com/ArslanEjaz61/hamzastore",
+    "theme_support_url": "https://github.com/ArslanEjaz61/hamzastore"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_primary", "label": "Primary color", "default": "#111111" },
+      { "type": "color", "id": "color_background", "label": "Background color", "default": "#ffffff" }
+    ]
+  }
+]

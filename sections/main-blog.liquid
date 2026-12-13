@@ -1,0 +1,6 @@
+<section class="section"><div class="container"><h1>{{ blog.title }}</h1>
+{% for article in blog.articles %}<h2><a href="{{ article.url }}">{{ article.title }}</a></h2>{{ article.excerpt_or_content }}{% endfor %}
+</div></section>
+{% schema %}
+{ "name": "Blog", "settings": [] }
+{% endschema %}

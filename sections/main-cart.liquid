@@ -1,0 +1,24 @@
+<section class="section">
+  <div class="container">
+    <h1>{{ 'general.cart.title' | t }}</h1>
+    {% if cart.item_count > 0 %}
+      <form action="{{ routes.cart_url }}" method="post">
+        {% for item in cart.items %}
+          <div style="display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid #eee">
+            <a href="{{ item.url }}">{{ item.product.title }} {% unless item.product.has_only_default_variant %}- {{ item.variant.title }}{% endunless %}</a>
+            <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" style="width:60px">
+            <span>{{ item.final_line_price | money }}</span>
+          </div>
+        {% endfor %}
+        <p><strong>Total: {{ cart.total_price | money }}</strong></p>
+        <button class="btn" type="submit" name="update">Update</button>
+        <button class="btn" type="submit" name="checkout">{{ 'general.cart.checkout' | t }}</button>
+      </form>
+    {% else %}
+      <p>{{ 'general.cart.empty' | t }}</p>
+    {% endif %}
+  </div>
+</section>
+{% schema %}
+{ "name": "Cart", "settings": [] }
+{% endschema %}

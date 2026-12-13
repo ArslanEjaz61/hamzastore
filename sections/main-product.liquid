@@ -1,0 +1,25 @@
+<section class="section">
+  <div class="container" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px">
+    <div>
+      {% if product.featured_image %}{{ product.featured_image | image_url: width: 1000 | image_tag: alt: product.title }}{% endif %}
+    </div>
+    <div>
+      <h1>{{ product.title }}</h1>
+      <p>{{ product.selected_or_first_available_variant.price | money }}</p>
+      {% form 'product', product %}
+        <select name="id">
+          {% for variant in product.variants %}
+            <option value="{{ variant.id }}" {% unless variant.available %}disabled{% endunless %}>{{ variant.title }}</option>
+          {% endfor %}
+        </select>
+        <button class="btn" type="submit" {% unless product.available %}disabled{% endunless %}>
+          {% if product.available %}{{ 'products.add_to_cart' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}
+        </button>
+      {% endform %}
+      <div>{{ product.description }}</div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Product", "settings": [] }
+{% endschema %}
