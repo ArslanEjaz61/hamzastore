@@ -1,4 +1,15 @@
-<section class="section"><div class="container"><h1>{{ article.title }}</h1>{{ article.content }}</div></section>
+<article class="section section--tight">
+  <div class="container container--narrow">
+    <a href="{{ blog.url }}" class="link-arrow link-arrow--back">{% render 'icon', name: 'chevron-left' %} {{ 'blogs.back_to_blog' | t }}</a>
+    <h1 class="article__title">{{ article.title }}</h1>
+    <p class="article__meta"><time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: format: 'date' }}</time></p>
+    {%- if article.image -%}
+      <div class="article__img">{{ article.image | image_url: width: 1400 | image_tag: sizes: '(min-width: 800px) 760px, 100vw', widths: '600, 900, 1200, 1400', alt: article.title }}</div>
+    {%- endif -%}
+    <div class="rte">{{ article.content }}</div>
+  </div>
+</article>
+
 {% schema %}
 { "name": "Article", "settings": [] }
 {% endschema %}

@@ -1,0 +1,47 @@
+<section class="trust">
+  <ul class="container trust__list" role="list">
+    {%- for block in section.blocks -%}
+      <li class="trust__item" {{ block.shopify_attributes }}>
+        {% render 'icon', name: block.settings.icon %}
+        <div>
+          <p class="trust__title">{{ block.settings.title }}</p>
+          {%- if block.settings.text != blank -%}<p class="trust__text">{{ block.settings.text }}</p>{%- endif -%}
+        </div>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Trust bar",
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [
+          { "value": "truck", "label": "Delivery" },
+          { "value": "cash", "label": "Cash" },
+          { "value": "return", "label": "Return" },
+          { "value": "shield", "label": "Shield" }
+        ], "default": "truck" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Fast delivery" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Trust bar",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "truck", "title": "Nationwide delivery", "text": "3–5 working days" } },
+        { "type": "item", "settings": { "icon": "cash", "title": "Cash on Delivery", "text": "Pay when it arrives" } },
+        { "type": "item", "settings": { "icon": "return", "title": "Easy returns", "text": "Within 7 days" } },
+        { "type": "item", "settings": { "icon": "shield", "title": "100% authentic", "text": "Direct from the brand" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

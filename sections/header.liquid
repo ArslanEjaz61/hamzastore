@@ -1,20 +1,104 @@
-<header class="site-header">
-  <div class="container">
-    <a href="{{ routes.root_url }}"><strong>{{ shop.name }}</strong></a>
-    <nav>
-      {% for link in section.settings.menu.links %}
-        <a href="{{ link.url }}">{{ link.title }}</a>
-      {% endfor %}
-      <a href="{{ routes.search_url }}">Search</a>
-      <a href="{{ routes.cart_url }}">Cart ({{ cart.item_count }})</a>
-    </nav>
+{%- assign menu = section.settings.menu -%}
+<header class="header{% if section.settings.sticky %} header--sticky{% endif %}" data-header>
+  <div class="container header__top">
+    <div class="header__left">
+      <button type="button" class="icon-btn header__menu-btn" data-menu-open aria-controls="MobileMenu" aria-expanded="false" aria-label="{{ 'general.menu' | t }}">
+        {% render 'icon', name: 'menu' %}
+      </button>
+      <form action="{{ routes.search_url }}" method="get" role="search" class="header__search">
+        <label for="HeaderSearch" class="visually-hidden">{{ 'general.search.placeholder' | t }}</label>
+        <input id="HeaderSearch" type="search" name="q" placeholder="{{ 'general.search.placeholder' | t }}" value="{{ search.terms | escape }}">
+        <input type="hidden" name="type" value="product">
+        <button type="submit" class="icon-btn" aria-label="{{ 'general.search.submit' | t }}">{% render 'icon', name: 'search' %}</button>
+      </form>
+    </div>
+
+    {%- if request.page_type == 'index' -%}<h1 class="header__logo-wrap">{%- else -%}<div class="header__logo-wrap">{%- endif -%}
+      <a href="{{ routes.root_url }}" class="logo">
+        {% render 'logo' %}
+      </a>
+    {%- if request.page_type == 'index' -%}</h1>{%- else -%}</div>{%- endif -%}
+
+    <div class="header__icons">
+      <a href="{{ routes.search_url }}" class="icon-btn header__search-link" aria-label="{{ 'general.search.title' | t }}">{% render 'icon', name: 'search' %}</a>
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="icon-btn" aria-label="{{ 'customer.account' | t }}">{% render 'icon', name: 'account' %}</a>
+      {%- endif -%}
+      <a href="{{ routes.cart_url }}" class="icon-btn cart-link" data-cart-open aria-label="{{ 'general.cart.title' | t }}">
+        {% render 'icon', name: 'cart' %}
+        <span class="cart-link__count tabular" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
   </div>
+
+  {%- if menu.links.size > 0 -%}
+    <nav class="header__nav" aria-label="Main">
+      <ul class="nav container">
+        {%- for link in menu.links -%}
+          <li class="nav__item{% if link.links.size > 0 %} nav__item--has-children{% endif %}">
+            <a href="{{ link.url }}" class="nav__link{% if link.active or link.child_active %} is-active{% endif %}"{% if link.current %} aria-current="page"{% endif %}>
+              {{ link.title }}
+              {%- if link.links.size > 0 %}{% render 'icon', name: 'chevron-down' %}{% endif -%}
+            </a>
+            {%- if link.links.size > 0 -%}
+              <ul class="nav__dropdown">
+                {%- for child in link.links -%}
+                  <li><a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title }}</a></li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  {%- endif -%}
 </header>
+
+<div class="drawer drawer--left" id="MobileMenu" data-menu-drawer hidden>
+  <div class="drawer__overlay" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-label="{{ 'general.menu' | t }}" tabindex="-1">
+    <div class="drawer__header">
+      <a href="{{ routes.root_url }}" class="logo logo--small">{% render 'logo' %}</a>
+      <button type="button" class="icon-btn" data-drawer-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <div class="drawer__body">
+      <form action="{{ routes.search_url }}" method="get" role="search" class="mobile-search">
+        <label for="MobileSearch" class="visually-hidden">{{ 'general.search.placeholder' | t }}</label>
+        <input id="MobileSearch" type="search" name="q" placeholder="{{ 'general.search.placeholder' | t }}">
+        <button type="submit" class="icon-btn" aria-label="{{ 'general.search.submit' | t }}">{% render 'icon', name: 'search' %}</button>
+      </form>
+      <ul class="mobile-nav">
+        {%- for link in menu.links -%}
+          <li>
+            {%- if link.links.size > 0 -%}
+              <details>
+                <summary>{{ link.title }} {% render 'icon', name: 'chevron-down' %}</summary>
+                <ul>
+                  <li><a href="{{ link.url }}">{{ 'general.view_all' | t }}</a></li>
+                  {%- for child in link.links -%}
+                    <li><a href="{{ child.url }}">{{ child.title }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a href="{{ link.url }}">{{ link.title }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+        {%- if shop.customer_accounts_enabled -%}
+          <li><a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">{% if customer %}{{ 'customer.account' | t }}{% else %}{{ 'customer.login' | t }}{% endif %}</a></li>
+        {%- endif -%}
+      </ul>
+    </div>
+  </div>
+</div>
+
 {% schema %}
 {
   "name": "Header",
   "settings": [
-    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "sticky", "label": "Sticky header", "default": true }
   ]
 }
 {% endschema %}

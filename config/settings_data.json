@@ -2,8 +2,19 @@
   "current": "Default",
   "presets": {
     "Default": {
-      "color_primary": "#111111",
-      "color_background": "#ffffff"
+      "brand_name": "Noorish",
+      "brand_tagline": "Natural Skin & Hair Care",
+      "logo_width": 150,
+      "color_primary": "#33503f",
+      "color_primary_dark": "#243a2d",
+      "color_accent": "#c0703f",
+      "color_sale": "#b5432f",
+      "color_cream": "#f8f3ea",
+      "color_sand": "#efe4d2",
+      "color_text": "#1f2620",
+      "color_muted": "#6b6f68",
+      "cart_drawer": true,
+      "free_shipping_threshold": "2500"
     }
   }
 }

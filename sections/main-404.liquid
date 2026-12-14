@@ -1,4 +1,12 @@
-<section class="section"><div class="container"><h1>{{ 'general.404.title' | t }}</h1><p>{{ 'general.404.subtext' | t }}</p><a class="btn" href="{{ routes.root_url }}">Home</a></div></section>
+<section class="section">
+  <div class="container empty-state empty-state--page">
+    <p class="eyebrow">404</p>
+    <h1 class="section__title">{{ 'general.404.title' | t }}</h1>
+    <p>{{ 'general.404.subtext' | t }}</p>
+    <a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'general.404.cta' | t }}</a>
+  </div>
+</section>
+
 {% schema %}
 { "name": "404", "settings": [] }
 {% endschema %}

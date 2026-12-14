@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640">
+  <defs>
+    <linearGradient id="bt" x1="0" x2="1">
+      <stop offset="0" stop-color="#2a4434"/><stop offset=".45" stop-color="#3d6150"/><stop offset="1" stop-color="#263d2f"/>
+    </linearGradient>
+    <linearGradient id="bowl" x1="0" x2="1">
+      <stop offset="0" stop-color="#d6c09d"/><stop offset=".5" stop-color="#f2e7d5"/><stop offset="1" stop-color="#cdb48d"/>
+    </linearGradient>
+    <linearGradient id="bc" x1="0" x2="1">
+      <stop offset="0" stop-color="#e9dcc6"/><stop offset=".5" stop-color="#fbf6ee"/><stop offset="1" stop-color="#dfd0b7"/>
+    </linearGradient>
+    <ellipse id="r" rx="9" ry="3.6" fill="#fffdf8" stroke="#e4d6bf"/>
+  </defs>
+  <rect width="800" height="640" fill="#e8d9c1"/>
+  <circle cx="400" cy="320" r="250" fill="#f8f3ea"/>
+
+  <!-- leaves -->
+  <g fill="#33503f">
+    <path d="M150 210c30-80 120-120 210-105-40 70-110 110-210 105Z"/>
+    <path d="M150 210c70-35 140-70 205-100" fill="none" stroke="#f8f3ea" stroke-opacity=".35" stroke-width="3"/>
+    <path d="M660 470c-20 75-95 120-180 115 30-65 95-110 180-115Z" fill="#4f7560"/>
+  </g>
+
+  <!-- bowl of rice water -->
+  <ellipse cx="300" cy="470" rx="140" ry="22" fill="#3b2a18" opacity=".12"/>
+  <path d="M170 380a130 90 0 0 0 260 0Z" fill="url(#bowl)"/>
+  <ellipse cx="300" cy="380" rx="130" ry="26" fill="#f7f4ee"/>
+  <ellipse cx="300" cy="382" rx="116" ry="20" fill="#fffdf9"/>
+  <ellipse cx="270" cy="378" rx="40" ry="6" fill="#fff" opacity=".9"/>
+  <g>
+    <use href="#r" transform="translate(320 382) rotate(15)"/>
+    <use href="#r" transform="translate(345 388) rotate(-25)"/>
+    <use href="#r" transform="translate(300 390) rotate(70)"/>
+    <use href="#r" transform="translate(250 386) rotate(-5)"/>
+  </g>
+
+  <!-- tube lying diagonally -->
+  <g transform="translate(470 420) rotate(-28)">
+    <ellipse cx="0" cy="62" rx="150" ry="14" fill="#3b2a18" opacity=".12" transform="rotate(28)"/>
+    <path d="M-170-44 130-56q10 0 10 10v92q0 10-10 10l-300-12Z" fill="url(#bt)"/>
+    <rect x="138" y="-62" width="20" height="124" rx="4" fill="#2a4434"/>
+    <rect x="-226" y="-40" width="60" height="80" rx="12" fill="url(#bc)"/>
+    <g fill="#f8f3ea" font-family="Baskervville, Georgia, serif">
+      <text x="-110" y="2" font-size="26" letter-spacing="4">NOORISH</text>
+      <text x="-110" y="28" font-size="14" font-family="Poppins, Arial, sans-serif">Rice Water Face Wash</text>
+    </g>
+  </g>
+
+  <!-- foam bubbles -->
+  <g fill="#fff" stroke="#d9cbb2" stroke-width="1.5">
+    <circle cx="560" cy="250" r="22"/><circle cx="590" cy="225" r="13"/><circle cx="600" cy="262" r="9"/>
+    <circle cx="530" cy="215" r="8"/><circle cx="215" cy="300" r="10"/><circle cx="195" cy="320" r="6"/>
+  </g>
+  <g fill="#fff" opacity=".9">
+    <circle cx="553" cy="243" r="5"/><circle cx="586" cy="221" r="3"/>
+  </g>
+</svg>

@@ -1,13 +1,29 @@
-<section class="section">
+<div class="page-hero page-hero--slim">
+  <div class="container"><h1 class="page-hero__title">Collections</h1></div>
+</div>
+<section class="section section--tight">
   <div class="container">
-    <h1>Collections</h1>
-    <div class="grid">
-      {% for collection in collections %}
-        <div class="card"><a href="{{ collection.url }}"><h3>{{ collection.title }}</h3></a></div>
-      {% endfor %}
-    </div>
+    <ul class="collection-grid" role="list">
+      {%- for collection in collections -%}
+        {%- if collection.products_count > 0 or collection.handle == 'all' -%}
+          <li class="collection-tile">
+            <a href="{{ collection.url }}">
+              <div class="collection-tile__img">
+                {%- if collection.featured_image -%}
+                  {{ collection.featured_image | image_url: width: 700 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 33vw, 50vw', widths: '350, 500, 700', alt: '' }}
+                {%- else -%}
+                  <img src="{{ 'placeholder-product-2.svg' | asset_url }}" alt="" width="600" height="600" loading="lazy">
+                {%- endif -%}
+              </div>
+              <h2 class="collection-tile__title">{{ collection.title }} {% render 'icon', name: 'arrow-right' %}</h2>
+            </a>
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
   </div>
 </section>
+
 {% schema %}
 { "name": "Collections list", "settings": [] }
 {% endschema %}

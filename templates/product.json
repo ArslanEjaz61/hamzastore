@@ -1,6 +1,14 @@
 {
   "sections": {
-    "main": { "type": "main-product" }
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "how-to-use": { "type": "collapsible", "settings": { "title": "How to use", "content": "<p>Wet your face, massage a small amount in circles for 30–60 seconds, then rinse with lukewarm water. Use morning and night.</p>" } },
+        "delivery": { "type": "collapsible", "settings": { "title": "Delivery & returns", "content": "<p>Dispatched within 24–48 hours. Delivery in 3–5 working days across Pakistan. Cash on Delivery available. Unused items can be returned within 7 days.</p>" } }
+      },
+      "block_order": ["how-to-use", "delivery"]
+    },
+    "recommendations": { "type": "product-recommendations" }
   },
-  "order": ["main"]
+  "order": ["main", "recommendations"]
 }

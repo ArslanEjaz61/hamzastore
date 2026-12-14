@@ -1,1 +1,20 @@
-<div class="section"><div class="container"><h1>{{ shop.name }}</h1><p>Customer page: order</p></div></div>
+<section class="section">
+  <div class="container">
+    <p><a href="{{ routes.account_url }}" class="link-arrow">{{ 'customer.account' | t }}</a></p>
+    <h1 class="section__title">Order {{ order.name }}</h1>
+    <p>{{ order.created_at | date: format: 'date' }} · {{ order.fulfillment_status_label }}</p>
+    <table class="cart-table account-table">
+      <thead><tr><th>Product</th><th>Qty</th><th>Total</th></tr></thead>
+      <tbody>
+        {%- for line_item in order.line_items -%}
+          <tr><td>{{ line_item.title }}</td><td class="tabular">{{ line_item.quantity }}</td><td class="tabular">{{ line_item.final_line_price | money }}</td></tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+    <p class="cart__subtotal"><span>Total</span><span class="tabular">{{ order.total_price | money }}</span></p>
+    {%- if order.shipping_address -%}
+      <h2 class="footer__heading">Shipping address</h2>
+      {{ order.shipping_address | format_address }}
+    {%- endif -%}
+  </div>
+</section>

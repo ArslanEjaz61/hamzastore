@@ -1,1 +1,25 @@
-<div class="section"><div class="container"><h1>{{ shop.name }}</h1><p>Customer page: login</p></div></div>
+<section class="section">
+  <div class="container container--form">
+    <h1 class="section__title">{{ 'customer.login' | t }}</h1>
+    {%- form 'customer_login', class: 'stack-form' -%}
+      {{ form.errors | default_errors }}
+      <label for="LoginEmail">{{ 'customer.email' | t }}</label>
+      <input id="LoginEmail" type="email" name="customer[email]" autocomplete="email" required>
+      <label for="LoginPassword">{{ 'customer.password' | t }}</label>
+      <input id="LoginPassword" type="password" name="customer[password]" autocomplete="current-password" required>
+      <button type="submit" class="btn btn--block">{{ 'customer.login' | t }}</button>
+    {%- endform -%}
+    <p class="form-links"><a href="{{ routes.account_register_url }}">{{ 'customer.register' | t }}</a></p>
+
+    <details class="recover">
+      <summary>{{ 'customer.forgot_password' | t }}</summary>
+      {%- form 'recover_customer_password', class: 'stack-form' -%}
+        {%- if form.posted_successfully? -%}<p class="form-success" role="status">We've sent you an email with a link to reset your password.</p>{%- endif -%}
+        {{ form.errors | default_errors }}
+        <label for="RecoverEmail">{{ 'customer.email' | t }}</label>
+        <input id="RecoverEmail" type="email" name="email" autocomplete="email" required>
+        <button type="submit" class="btn btn--outline btn--block">{{ 'customer.reset_password' | t }}</button>
+      {%- endform -%}
+    </details>
+  </div>
+</section>

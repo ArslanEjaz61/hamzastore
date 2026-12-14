@@ -1,0 +1,21 @@
+{%- comment -%}
+  Brand logo. Uses the uploaded logo image if set, otherwise the built-in
+  Noorish wordmark (leaf + drop mark + brand name in Baskervville).
+  Accepts: light (boolean) - render in cream for dark backgrounds.
+{%- endcomment -%}
+{%- if settings.logo != blank -%}
+  {{ settings.logo | image_url: width: 520 | image_tag: class: 'logo__img', alt: shop.name, style: 'width: var(--logo-width); height: auto;', loading: 'eager' }}
+{%- else -%}
+  <span class="logo__mark{% if light %} logo__mark--light{% endif %}" aria-hidden="true">
+    <svg viewBox="0 0 40 40" width="34" height="34" fill="none">
+      <path d="M20 4c7 7 10.5 12.6 10.5 18A10.5 10.5 0 0 1 9.5 22C9.5 16.6 13 11 20 4Z" fill="currentColor"/>
+      <path d="M20 34V19.5m0 6.5c-2.6-1.4-4.2-3.4-4.6-6.1m4.6 2.6c2.2-1.1 3.6-2.8 4-5.1" stroke="var(--logo-vein, #f8f3ea)" stroke-width="1.6" stroke-linecap="round"/>
+    </svg>
+  </span>
+  <span class="logo__text{% if light %} logo__text--light{% endif %}">
+    <span class="logo__name">{{ settings.brand_name | default: shop.name }}</span>
+    {%- if settings.brand_tagline != blank -%}
+      <span class="logo__tagline">{{ settings.brand_tagline }}</span>
+    {%- endif -%}
+  </span>
+{%- endif -%}

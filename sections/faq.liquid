@@ -1,0 +1,71 @@
+{%- assign blog = section.settings.blog -%}
+<section class="section section--tinted">
+  <div class="container faq{% if blog != blank and blog.articles_count > 0 %} faq--with-blog{% endif %}">
+    <div class="faq__main">
+      <div class="section__head section__head--left">
+        <h2 class="section__title">{{ section.settings.title }}</h2>
+        {%- if section.settings.subtitle != blank -%}<p class="section__sub">{{ section.settings.subtitle }}</p>{%- endif -%}
+      </div>
+      <div class="accordion">
+        {%- for block in section.blocks -%}
+          <details class="accordion__item" {{ block.shopify_attributes }}{% if forloop.first %} open{% endif %}>
+            <summary class="accordion__q">{{ block.settings.question }} <span class="accordion__icon" aria-hidden="true">{% render 'icon', name: 'plus' %}</span></summary>
+            <div class="accordion__a rte">{{ block.settings.answer }}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- if blog != blank and blog.articles_count > 0 -%}
+      <aside class="faq__blog">
+        <h3 class="faq__blog-title">From the journal</h3>
+        <ul class="mini-articles" role="list">
+          {%- for article in blog.articles limit: 2 -%}
+            <li class="mini-article">
+              {%- if article.image -%}
+                <a href="{{ article.url }}" class="mini-article__img" tabindex="-1" aria-hidden="true">{{ article.image | image_url: width: 300 | image_tag: loading: 'lazy', alt: '' }}</a>
+              {%- endif -%}
+              <div>
+                <h4><a href="{{ article.url }}">{{ article.title }}</a></h4>
+                <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: format: 'date' }}</time>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ul>
+        <a href="{{ blog.url }}" class="link-arrow">{{ 'general.view_all' | t }} {% render 'icon', name: 'arrow-right' %}</a>
+      </aside>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Frequently asked questions" },
+    { "type": "text", "id": "subtitle", "label": "Subheading", "default": "Everything you need to know about ordering." },
+    { "type": "blog", "id": "blog", "label": "Show latest posts from blog" }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Answer</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        { "type": "question", "settings": { "question": "How long does delivery take?", "answer": "<p>Orders are dispatched within 24–48 hours. Delivery takes 3–5 working days in major cities and up to 7 days elsewhere in Pakistan.</p>" } },
+        { "type": "question", "settings": { "question": "Do you offer Cash on Delivery?", "answer": "<p>Yes, Cash on Delivery is available all over Pakistan.</p>" } },
+        { "type": "question", "settings": { "question": "What is your return policy?", "answer": "<p>Unused items in their original packaging can be returned within 7 days of delivery. Contact us with your order number to start a return.</p>" } },
+        { "type": "question", "settings": { "question": "Which face wash is right for my skin?", "answer": "<p>Neem &amp; tea tree suits oily and acne-prone skin, rice water suits dull or uneven skin, and vitamin C suits tired skin that needs a brighter look.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,4 +1,10 @@
-<section class="section"><div class="container"><h1>{{ page.title }}</h1>{{ page.content }}</div></section>
+<div class="page-hero page-hero--slim">
+  <div class="container"><h1 class="page-hero__title">{{ page.title }}</h1></div>
+</div>
+<section class="section section--tight">
+  <div class="container container--narrow rte">{{ page.content }}</div>
+</section>
+
 {% schema %}
 { "name": "Page", "settings": [] }
 {% endschema %}

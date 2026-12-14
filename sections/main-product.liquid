@@ -1,25 +1,154 @@
-<section class="section">
-  <div class="container" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px">
-    <div>
-      {% if product.featured_image %}{{ product.featured_image | image_url: width: 1000 | image_tag: alt: product.title }}{% endif %}
-    </div>
-    <div>
-      <h1>{{ product.title }}</h1>
-      <p>{{ product.selected_or_first_available_variant.price | money }}</p>
-      {% form 'product', product %}
-        <select name="id">
-          {% for variant in product.variants %}
-            <option value="{{ variant.id }}" {% unless variant.available %}disabled{% endunless %}>{{ variant.title }}</option>
-          {% endfor %}
-        </select>
-        <button class="btn" type="submit" {% unless product.available %}disabled{% endunless %}>
-          {% if product.available %}{{ 'products.add_to_cart' | t }}{% else %}{{ 'products.sold_out' | t }}{% endif %}
-        </button>
-      {% endform %}
-      <div>{{ product.description }}</div>
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign on_sale = false
+  if current_variant.compare_at_price > current_variant.price
+    assign on_sale = true
+    assign discount = current_variant.compare_at_price | minus: current_variant.price | times: 100.0 | divided_by: current_variant.compare_at_price | round
+  endif
+-%}
+<section class="section section--tight product" data-product-section>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a> <span aria-hidden="true">/</span>
+      {%- if collection -%}<a href="{{ collection.url }}">{{ collection.title }}</a> <span aria-hidden="true">/</span>{%- endif -%}
+      <span aria-current="page">{{ product.title }}</span>
+    </nav>
+
+    <div class="product__grid">
+      <div class="gallery" data-gallery>
+        <div class="gallery__main">
+          {%- if product.media.size > 0 -%}
+            {%- for media in product.media -%}
+              {%- assign media_alt = media.alt | default: product.title | escape -%}
+              <div class="gallery__slide{% if media.id == current_variant.featured_media.id or current_variant.featured_media == blank and forloop.first %} is-active{% endif %}" data-media-id="{{ media.id }}">
+                {%- case media.media_type -%}
+                  {%- when 'image' -%}
+                    {%- if forloop.first -%}
+                      {{ media | image_url: width: 1200 | image_tag: sizes: '(min-width: 990px) 50vw, 100vw', widths: '500, 800, 1000, 1200', alt: media_alt, loading: 'eager', fetchpriority: 'high' }}
+                    {%- else -%}
+                      {{ media | image_url: width: 1200 | image_tag: sizes: '(min-width: 990px) 50vw, 100vw', widths: '500, 800, 1000, 1200', alt: media_alt, loading: 'lazy' }}
+                    {%- endif -%}
+                  {%- when 'video' -%}
+                    {{ media | video_tag: controls: true }}
+                  {%- when 'external_video' -%}
+                    {{ media | external_video_tag }}
+                  {%- else -%}
+                    {{ media | media_tag }}
+                {%- endcase -%}
+              </div>
+            {%- endfor -%}
+          {%- else -%}
+            <div class="gallery__slide is-active"><img src="{{ 'placeholder-product-1.svg' | asset_url }}" alt="" width="600" height="600"></div>
+          {%- endif -%}
+          <span class="badge badge--sale badge--lg" data-sale-badge{% unless on_sale %} hidden{% endunless %}>-{{ discount | default: 0 }}%</span>
+        </div>
+
+        {%- if product.media.size > 1 -%}
+          <ul class="gallery__thumbs" role="list">
+            {%- for media in product.media -%}
+              <li>
+                <button type="button" class="gallery__thumb{% if media.id == current_variant.featured_media.id or current_variant.featured_media == blank and forloop.first %} is-active{% endif %}" data-thumb="{{ media.id }}" aria-label="Show image {{ forloop.index }}">
+                  {{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+                </button>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      <div class="product__info">
+        {%- if section.settings.show_vendor and product.vendor != blank -%}<p class="eyebrow">{{ product.vendor }}</p>{%- endif -%}
+        <h1 class="product__title">{{ product.title }}</h1>
+        {% render 'price', product: product, variant: current_variant %}
+
+        {%- form 'product', product, class: 'product-form js-product-form', novalidate: 'novalidate' -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              <fieldset class="option" data-option-index="{{ forloop.index0 }}">
+                <legend class="option__label">{{ option.name }}: <span data-option-value>{{ option.selected_value }}</span></legend>
+                <div class="option__values">
+                  {%- for value in option.values -%}
+                    <label class="pill">
+                      <input type="radio" name="option-{{ option.position }}" value="{{ value | escape }}"{% if option.selected_value == value %} checked{% endif %} data-option-input>
+                      <span>{{ value }}</span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endfor -%}
+          {%- endunless -%}
+
+          <div class="product-form__row">
+            <div class="qty" data-qty>
+              <button type="button" class="qty__btn" data-qty-minus aria-label="Decrease quantity">{% render 'icon', name: 'minus' %}</button>
+              <label for="Quantity-{{ section.id }}" class="visually-hidden">{{ 'products.quantity' | t }}</label>
+              <input class="qty__input tabular" id="Quantity-{{ section.id }}" type="number" name="quantity" value="1" min="1" inputmode="numeric">
+              <button type="button" class="qty__btn" data-qty-plus aria-label="Increase quantity">{% render 'icon', name: 'plus' %}</button>
+            </div>
+            <button type="submit" class="btn btn--block product-form__submit" data-add-button{% unless current_variant.available %} disabled{% endunless %}>
+              {%- if current_variant.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+            </button>
+          </div>
+          <p class="form-error" data-form-error role="alert" hidden></p>
+          {%- if section.settings.show_dynamic_checkout -%}
+            <div class="product-form__buy-now">{{ form | payment_button }}</div>
+          {%- endif -%}
+        {%- endform -%}
+
+        <ul class="product__perks" role="list">
+          <li>{% render 'icon', name: 'truck' %} <span>{{ section.settings.perk_1 }}</span></li>
+          <li>{% render 'icon', name: 'cash' %} <span>{{ section.settings.perk_2 }}</span></li>
+          <li>{% render 'icon', name: 'return' %} <span>{{ section.settings.perk_3 }}</span></li>
+        </ul>
+
+        <div class="accordion accordion--product">
+          {%- if product.description != blank -%}
+            <details class="accordion__item" open>
+              <summary class="accordion__q">Description <span class="accordion__icon" aria-hidden="true">{% render 'icon', name: 'plus' %}</span></summary>
+              <div class="accordion__a rte">{{ product.description }}</div>
+            </details>
+          {%- endif -%}
+          {%- for block in section.blocks -%}
+            <details class="accordion__item" {{ block.shopify_attributes }}>
+              <summary class="accordion__q">{{ block.settings.title }} <span class="accordion__icon" aria-hidden="true">{% render 'icon', name: 'plus' %}</span></summary>
+              <div class="accordion__a rte">
+                {{ block.settings.content }}
+                {%- if block.settings.page != blank -%}{{ block.settings.page.content }}{%- endif -%}
+              </div>
+            </details>
+          {%- endfor -%}
+        </div>
+      </div>
     </div>
   </div>
+
+  <script type="application/json" data-product-json>
+    {{ product | json }}
+  </script>
 </section>
+
 {% schema %}
-{ "name": "Product", "settings": [] }
+{
+  "name": "Product",
+  "settings": [
+    { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": false },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show 'Buy it now' button", "default": true },
+    { "type": "text", "id": "perk_1", "label": "Perk 1", "default": "Delivery in 3–5 working days" },
+    { "type": "text", "id": "perk_2", "label": "Perk 2", "default": "Cash on Delivery available" },
+    { "type": "text", "id": "perk_3", "label": "Perk 3", "default": "Easy 7-day returns" }
+  ],
+  "blocks": [
+    {
+      "type": "collapsible",
+      "name": "Collapsible tab",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "How to use" },
+        { "type": "richtext", "id": "content", "label": "Content" },
+        { "type": "page", "id": "page", "label": "Content from page" }
+      ]
+    }
+  ]
+}
 {% endschema %}

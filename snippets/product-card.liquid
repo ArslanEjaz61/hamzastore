@@ -1,9 +1,61 @@
-<div class="card">
-  <a href="{{ product.url }}">
-    {% if product.featured_image %}
-      {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: product.title }}
-    {% endif %}
-    <h3>{{ product.title }}</h3>
-    <p>{{ product.price | money }}</p>
-  </a>
-</div>
+{%- comment -%}
+  Product card. Accepts: product (or blank for placeholder), placeholder_index
+{%- endcomment -%}
+{%- if product == blank or product == empty -%}
+  {%- assign ph = placeholder_index | default: 1 | modulo: 4 | plus: 1 -%}
+  <div class="card card--placeholder">
+    <div class="card__media">
+      <img src="{{ 'placeholder-product-' | append: ph | append: '.svg' | asset_url }}" alt="" width="600" height="600" loading="lazy">
+      <span class="badge badge--sale">-10%</span>
+    </div>
+    <div class="card__info">
+      <h3 class="card__title">Your product name</h3>
+      <div class="price price--on-sale"><span class="price__current">Rs.899.00</span> <s class="price__compare">Rs.999.00</s></div>
+    </div>
+  </div>
+{%- else -%}
+  {%- liquid
+    assign variant = product.selected_or_first_available_variant
+    assign on_sale = false
+    if product.compare_at_price > product.price
+      assign on_sale = true
+      assign discount = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round
+    endif
+    assign second_image = product.media[1]
+    assign main_alt = product.featured_media.alt | default: product.title | escape
+  -%}
+  <div class="card{% if second_image %} card--has-hover{% endif %}">
+    <a class="card__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+      {%- if product.featured_media -%}
+        {{ product.featured_media | image_url: width: 700 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 50vw', widths: '300, 450, 600, 700', alt: main_alt, class: 'card__img card__img--main' }}
+        {%- if second_image -%}
+          {{ second_image | image_url: width: 700 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 50vw', widths: '300, 450, 600, 700', alt: '', class: 'card__img card__img--hover' }}
+        {%- endif -%}
+      {%- else -%}
+        <img src="{{ 'placeholder-product-1.svg' | asset_url }}" alt="" width="600" height="600" loading="lazy">
+      {%- endif -%}
+      {%- if product.available == false -%}
+        <span class="badge badge--soldout">{{ 'products.sold_out' | t }}</span>
+      {%- elsif on_sale -%}
+        <span class="badge badge--sale">-{{ discount }}%</span>
+      {%- endif -%}
+    </a>
+
+    <div class="card__actions">
+      {%- if product.available and product.has_only_default_variant -%}
+        <form method="post" action="{{ routes.cart_add_url }}" class="js-product-form" accept-charset="UTF-8">
+          <input type="hidden" name="id" value="{{ variant.id }}">
+          <input type="hidden" name="quantity" value="1">
+          <button type="submit" class="btn btn--small btn--block">{{ 'products.add_to_cart' | t }}</button>
+        </form>
+      {%- elsif product.available -%}
+        <a class="btn btn--small btn--block btn--outline" href="{{ product.url }}">{{ 'products.choose_options' | t }}</a>
+      {%- endif -%}
+    </div>
+
+    <div class="card__info">
+      <h3 class="card__title"><a href="{{ product.url }}">{{ product.title }}</a></h3>
+      {% render 'price', product: product %}
+    </div>
+  </div>
+{%- endif -%}

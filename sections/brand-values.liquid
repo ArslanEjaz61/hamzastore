@@ -1,0 +1,59 @@
+<section class="section section--tinted">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">{{ section.settings.title }}</h2>
+      {%- if section.settings.subtitle != blank -%}<p class="section__sub">{{ section.settings.subtitle }}</p>{%- endif -%}
+    </div>
+    <ul class="values" role="list">
+      {%- for block in section.blocks -%}
+        <li class="value" {{ block.shopify_attributes }}>
+          <span class="value__icon">{% render 'icon', name: block.settings.icon %}</span>
+          <h3 class="value__title">{{ block.settings.title }}</h3>
+          {%- if block.settings.text != blank -%}<p class="value__text">{{ block.settings.text }}</p>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand values",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Made clean, made kind" },
+    { "type": "text", "id": "subtitle", "label": "Subheading", "default": "What goes into every bottle — and what never does." }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Value",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [
+          { "value": "rabbit", "label": "Cruelty free" },
+          { "value": "drop", "label": "Sulphate free" },
+          { "value": "flask", "label": "Paraben free" },
+          { "value": "heart-leaf", "label": "Non toxic" },
+          { "value": "recycle", "label": "Recyclable" },
+          { "value": "leaf", "label": "Plant based" }
+        ], "default": "leaf" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Plant based" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Brand values",
+      "blocks": [
+        { "type": "value", "settings": { "icon": "rabbit", "title": "Cruelty Free", "text": "Never tested on animals." } },
+        { "type": "value", "settings": { "icon": "drop", "title": "Sulphate Free", "text": "Cleans without the squeak." } },
+        { "type": "value", "settings": { "icon": "flask", "title": "Paraben Free", "text": "No harsh preservatives." } },
+        { "type": "value", "settings": { "icon": "heart-leaf", "title": "Non Toxic", "text": "Safe for daily use." } },
+        { "type": "value", "settings": { "icon": "recycle", "title": "Recyclable", "text": "Bottles you can recycle." } },
+        { "type": "value", "settings": { "icon": "leaf", "title": "Plant Based", "text": "Botanical actives first." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

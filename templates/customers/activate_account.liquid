@@ -1,1 +1,14 @@
-<div class="section"><div class="container"><h1>{{ shop.name }}</h1><p>Customer page: activate_account</p></div></div>
+<section class="section">
+  <div class="container container--form">
+    <h1 class="section__title">Activate account</h1>
+    {%- form 'activate_customer_password', class: 'stack-form' -%}
+      {{ form.errors | default_errors }}
+      <label for="ActivatePassword">{{ 'customer.password' | t }}</label>
+      <input id="ActivatePassword" type="password" name="customer[password]" autocomplete="new-password" required>
+      <label for="ActivatePasswordConfirm">Confirm password</label>
+      <input id="ActivatePasswordConfirm" type="password" name="customer[password_confirmation]" autocomplete="new-password" required>
+      <button type="submit" class="btn btn--block">Activate account</button>
+      <button type="submit" name="decline" class="btn btn--outline btn--block">Decline invitation</button>
+    {%- endform -%}
+  </div>
+</section>

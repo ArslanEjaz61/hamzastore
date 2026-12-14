@@ -1,0 +1,24 @@
+{%- comment -%}
+  Price block. Accepts: product, variant (optional), show_badge (optional)
+{%- endcomment -%}
+{%- liquid
+  assign target = variant | default: product.selected_or_first_available_variant
+  if product and variant == blank
+    assign price = product.price
+    assign compare = product.compare_at_price
+  else
+    assign price = target.price
+    assign compare = target.compare_at_price
+  endif
+-%}
+<div class="price{% if compare > price %} price--on-sale{% endif %}" data-price>
+  {%- if compare > price -%}
+    <span class="visually-hidden">{{ 'products.sale_price' | t }}</span>
+    <span class="price__current" data-price-current>{{ price | money }}</span>
+    <span class="visually-hidden">{{ 'products.regular_price' | t }}</span>
+    <s class="price__compare" data-price-compare>{{ compare | money }}</s>
+  {%- else -%}
+    <span class="price__current" data-price-current>{{ price | money }}</span>
+    <s class="price__compare" data-price-compare hidden></s>
+  {%- endif -%}
+</div>

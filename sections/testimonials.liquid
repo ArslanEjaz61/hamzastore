@@ -1,0 +1,54 @@
+<section class="section">
+  <div class="container">
+    <div class="section__head">
+      <h2 class="section__title">{{ section.settings.title }}</h2>
+      {%- if section.settings.subtitle != blank -%}<p class="section__sub">{{ section.settings.subtitle }}</p>{%- endif -%}
+    </div>
+    <ul class="reviews" role="list">
+      {%- for block in section.blocks -%}
+        <li class="review" {{ block.shopify_attributes }}>
+          <div class="review__stars" aria-label="{{ block.settings.rating }} out of 5 stars">
+            {%- for i in (1..5) -%}
+              <span class="{% if i > block.settings.rating %}is-empty{% endif %}">{% render 'icon', name: 'star' %}</span>
+            {%- endfor -%}
+          </div>
+          <blockquote class="review__quote">{{ block.settings.quote }}</blockquote>
+          <p class="review__author">{{ block.settings.author }}{% if block.settings.product != blank %} <span>— {{ block.settings.product }}</span>{% endif %}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Customer reviews",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Loved by the community" },
+    { "type": "text", "id": "subtitle", "label": "Subheading", "default": "Real routines, real results." }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "range", "id": "rating", "label": "Rating", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "textarea", "id": "quote", "label": "Review", "default": "Replace this with a real customer review." },
+        { "type": "text", "id": "author", "label": "Customer name", "default": "Customer name" },
+        { "type": "text", "id": "product", "label": "Product" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Customer reviews",
+      "blocks": [
+        { "type": "review" },
+        { "type": "review" },
+        { "type": "review" }
+      ]
+    }
+  ]
+}
+{% endschema %}

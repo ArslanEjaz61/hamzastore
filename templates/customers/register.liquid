@@ -1,1 +1,18 @@
-<div class="section"><div class="container"><h1>{{ shop.name }}</h1><p>Customer page: register</p></div></div>
+<section class="section">
+  <div class="container container--form">
+    <h1 class="section__title">{{ 'customer.register' | t }}</h1>
+    {%- form 'create_customer', class: 'stack-form' -%}
+      {{ form.errors | default_errors }}
+      <label for="RegFirst">{{ 'customer.first_name' | t }}</label>
+      <input id="RegFirst" type="text" name="customer[first_name]" autocomplete="given-name">
+      <label for="RegLast">{{ 'customer.last_name' | t }}</label>
+      <input id="RegLast" type="text" name="customer[last_name]" autocomplete="family-name">
+      <label for="RegEmail">{{ 'customer.email' | t }}</label>
+      <input id="RegEmail" type="email" name="customer[email]" autocomplete="email" required>
+      <label for="RegPassword">{{ 'customer.password' | t }}</label>
+      <input id="RegPassword" type="password" name="customer[password]" autocomplete="new-password" required>
+      <button type="submit" class="btn btn--block">{{ 'customer.register' | t }}</button>
+    {%- endform -%}
+    <p class="form-links"><a href="{{ routes.account_login_url }}">{{ 'customer.login' | t }}</a></p>
+  </div>
+</section>

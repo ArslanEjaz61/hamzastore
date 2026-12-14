@@ -1,0 +1,32 @@
+{%- comment -%}
+  Cart drawer. The item list is rendered by theme.js from /cart.js so it
+  stays in sync after AJAX adds. The Liquid below is the first paint.
+{%- endcomment -%}
+<div class="drawer" id="CartDrawer" data-cart-drawer hidden>
+  <div class="drawer__overlay" data-drawer-close></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="CartDrawerTitle" tabindex="-1">
+    <div class="drawer__header">
+      <h2 class="drawer__title" id="CartDrawerTitle">{{ 'general.cart.title' | t }} <span class="drawer__count" data-cart-count-label>({{ cart.item_count }})</span></h2>
+      <button type="button" class="icon-btn" data-drawer-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
+
+    <div class="shipping-bar" data-shipping-bar hidden>
+      <p class="shipping-bar__text" data-shipping-text></p>
+      <div class="shipping-bar__track"><span class="shipping-bar__fill" data-shipping-fill></span></div>
+    </div>
+
+    <div class="drawer__body" data-cart-items aria-live="polite"></div>
+
+    <div class="drawer__footer" data-cart-footer>
+      <div class="drawer__subtotal">
+        <span>{{ 'general.cart.subtotal' | t }}</span>
+        <span class="tabular" data-cart-subtotal>{{ cart.total_price | money }}</span>
+      </div>
+      <p class="drawer__note">{{ 'general.cart.taxes_note' | t }}</p>
+      <form action="{{ routes.cart_url }}" method="post">
+        <button type="submit" name="checkout" class="btn btn--block">{{ 'general.cart.checkout' | t }}</button>
+      </form>
+      <a class="drawer__link" href="{{ routes.cart_url }}">{{ 'general.cart.view_cart' | t }}</a>
+    </div>
+  </div>
+</div>

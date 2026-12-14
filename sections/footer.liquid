@@ -1,7 +1,102 @@
-<footer class="site-footer">
-  <div class="container">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</div>
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__col footer__brand">
+      <a href="{{ routes.root_url }}" class="logo">{% render 'logo', light: true %}</a>
+      {%- if section.settings.about != blank -%}
+        <div class="footer__about rte">{{ section.settings.about }}</div>
+      {%- endif -%}
+      <ul class="footer__contact">
+        {%- if section.settings.phone != blank -%}<li>{{ section.settings.phone }}</li>{%- endif -%}
+        {%- if section.settings.email != blank -%}<li><a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a></li>{%- endif -%}
+      </ul>
+      {%- liquid
+        assign has_social = false
+        if settings.social_facebook != blank or settings.social_instagram != blank or settings.social_tiktok != blank or settings.social_youtube != blank
+          assign has_social = true
+        endif
+      -%}
+      {%- if has_social -%}
+        <ul class="social">
+          {%- if settings.social_facebook != blank -%}<li><a href="{{ settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook">{% render 'icon', name: 'facebook' %}</a></li>{%- endif -%}
+          {%- if settings.social_instagram != blank -%}<li><a href="{{ settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{% render 'icon', name: 'instagram' %}</a></li>{%- endif -%}
+          {%- if settings.social_tiktok != blank -%}<li><a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener" aria-label="TikTok">{% render 'icon', name: 'tiktok' %}</a></li>{%- endif -%}
+          {%- if settings.social_youtube != blank -%}<li><a href="{{ settings.social_youtube }}" target="_blank" rel="noopener" aria-label="YouTube">{% render 'icon', name: 'youtube' %}</a></li>{%- endif -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'menu' -%}
+        <div class="footer__col" {{ block.shopify_attributes }}>
+          <h2 class="footer__heading">{{ block.settings.title | default: block.settings.menu.title }}</h2>
+          <ul class="footer__links">
+            {%- for link in block.settings.menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+
+    <div class="footer__col footer__newsletter">
+      <h2 class="footer__heading">{{ section.settings.newsletter_title }}</h2>
+      {%- if section.settings.newsletter_text != blank -%}<p>{{ section.settings.newsletter_text }}</p>{%- endif -%}
+      {%- form 'customer', id: 'FooterNewsletter', class: 'newsletter-form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <p class="form-success" role="status">{{ 'general.newsletter.success' | t }}</p>
+        {%- else -%}
+          {%- if form.errors -%}<p class="form-error" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+          <div class="newsletter-form__row">
+            <label for="FooterNewsletterEmail" class="visually-hidden">{{ 'general.newsletter.email' | t }}</label>
+            <input id="FooterNewsletterEmail" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ 'general.newsletter.email' | t }}">
+            <button type="submit" class="btn btn--accent">{{ 'general.newsletter.subscribe' | t }}</button>
+          </div>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ settings.brand_name | default: shop.name }}. All rights reserved.</p>
+      {%- if shop.enabled_payment_types.size > 0 -%}
+        <ul class="payment-icons" aria-label="Payment methods">
+          {%- for type in shop.enabled_payment_types -%}
+            <li>{{ type | payment_type_svg_tag: class: 'payment-icon' }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
 </footer>
+
 {% schema %}
-{ "name": "Footer", "settings": [] }
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "richtext", "id": "about", "label": "About text", "default": "<p>Plant-powered skin and hair care, made for Pakistani weather and real routines. Gentle formulas, honest ingredients.</p>" },
+    { "type": "text", "id": "phone", "label": "Phone", "default": "+92 300 0000000" },
+    { "type": "text", "id": "email", "label": "Email", "default": "hello@noorish.pk" },
+    { "type": "text", "id": "newsletter_title", "label": "Newsletter heading", "default": "Join the Glow Club" },
+    { "type": "text", "id": "newsletter_text", "label": "Newsletter text", "default": "Get 10% off your first order, plus early access to new launches." }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu column",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Heading" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "default": {
+    "blocks": [
+      { "type": "menu", "settings": { "title": "Shop", "menu": "main-menu" } },
+      { "type": "menu", "settings": { "title": "Customer Care", "menu": "footer" } }
+    ]
+  }
+}
 {% endschema %}
-<!-- sync 1797180131 -->

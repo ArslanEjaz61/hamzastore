@@ -1,21 +1,58 @@
-<section class="section">
+{%- liquid
+  assign col = section.settings.collection
+  assign limit = section.settings.limit
+  assign is_carousel = false
+  if section.settings.layout == 'carousel'
+    assign is_carousel = true
+  endif
+-%}
+<section class="section{% if section.settings.tinted %} section--tinted{% endif %}">
   <div class="container">
-    <h2>{{ section.settings.title }}</h2>
-    <div class="grid">
-      {% assign col = section.settings.collection | default: collections.all %}
-      {% for product in col.products limit: 8 %}
-        {% render 'product-card', product: product %}
-      {% endfor %}
+    <div class="section__head">
+      <h2 class="section__title">{{ section.settings.title }}</h2>
+      {%- if section.settings.subtitle != blank -%}<p class="section__sub">{{ section.settings.subtitle }}</p>{%- endif -%}
     </div>
+
+    {%- if is_carousel -%}<div class="carousel" data-carousel>{%- endif -%}
+    <ul class="product-grid{% if is_carousel %} product-grid--carousel{% endif %}" {% if is_carousel %}data-carousel-track{% endif %} role="list">
+      {%- if col != blank and col.products_count > 0 -%}
+        {%- for product in col.products limit: limit -%}
+          <li>{% render 'product-card', product: product %}</li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..limit) -%}
+          <li>{% render 'product-card', product: blank, placeholder_index: i %}</li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+    {%- if is_carousel -%}
+      <div class="carousel__nav">
+        <button type="button" class="icon-btn icon-btn--round" data-carousel-prev aria-label="{{ 'general.previous' | t }}">{% render 'icon', name: 'chevron-left' %}</button>
+        <button type="button" class="icon-btn icon-btn--round" data-carousel-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'chevron-right' %}</button>
+      </div>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.show_view_all and col != blank -%}
+      <div class="section__foot">
+        <a class="btn btn--outline" href="{{ col.url }}">{{ 'general.view_all' | t }}</a>
+      </div>
+    {%- endif -%}
   </div>
 </section>
+
 {% schema %}
 {
   "name": "Featured collection",
   "settings": [
-    { "type": "text", "id": "title", "label": "Title", "default": "Featured products" },
-    { "type": "collection", "id": "collection", "label": "Collection" }
+    { "type": "text", "id": "title", "label": "Heading", "default": "Best Sellers" },
+    { "type": "text", "id": "subtitle", "label": "Subheading" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 16, "step": 1, "default": 8 },
+    { "type": "select", "id": "layout", "label": "Layout", "options": [ { "value": "grid", "label": "Grid" }, { "value": "carousel", "label": "Carousel" } ], "default": "grid" },
+    { "type": "checkbox", "id": "tinted", "label": "Tinted background", "default": false },
+    { "type": "checkbox", "id": "show_view_all", "label": "Show 'View all' button", "default": true }
   ],
-  "presets": [{ "name": "Featured collection" }]
+  "presets": [ { "name": "Featured collection" } ]
 }
 {% endschema %}

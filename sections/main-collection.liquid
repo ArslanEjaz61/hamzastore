@@ -1,18 +1,138 @@
-<section class="section">
+<div class="page-hero" style="--hero-bg: {{ section.settings.hero_bg }};">
   <div class="container">
-    <h1>{{ collection.title }}</h1>
-    {% paginate collection.products by 24 %}
-      <div class="grid">
-        {% for product in collection.products %}
-          {% render 'product-card', product: product %}
-        {% else %}
-          <p>No products found.</p>
-        {% endfor %}
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a> <span aria-hidden="true">/</span> <span aria-current="page">{{ collection.title }}</span>
+    </nav>
+    <h1 class="page-hero__title">{{ collection.title }}</h1>
+    {%- if section.settings.show_description and collection.description != blank -%}
+      <div class="page-hero__desc rte">{{ collection.description }}</div>
+    {%- endif -%}
+  </div>
+</div>
+
+{%- paginate collection.products by section.settings.per_page -%}
+<section class="section section--tight" id="CollectionProducts">
+  <div class="container">
+    <form class="toolbar" id="CollectionFilters" data-collection-form>
+      {%- if collection.filters.size > 0 -%}
+        <button type="button" class="toolbar__btn" data-filter-open aria-controls="FilterDrawer" aria-expanded="false">
+          {% render 'icon', name: 'filter' %} {{ 'collections.filter' | t }}
+        </button>
+      {%- endif -%}
+      <p class="toolbar__count tabular">{{ 'collections.products_count' | t: count: collection.products_count }}</p>
+      <div class="toolbar__sort">
+        <label for="SortBy">{{ 'collections.sort_by' | t }}</label>
+        <select id="SortBy" name="sort_by" data-sort-select>
+          {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+          {%- endfor -%}
+        </select>
       </div>
-      {{ paginate | default_pagination }}
-    {% endpaginate %}
+
+      {%- if collection.filters.size > 0 -%}
+        <div class="drawer drawer--left" id="FilterDrawer" data-filter-drawer hidden>
+          <div class="drawer__overlay" data-drawer-close></div>
+          <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="FilterTitle" tabindex="-1">
+            <div class="drawer__header">
+              <h2 class="drawer__title" id="FilterTitle">{{ 'collections.filter' | t }}</h2>
+              <button type="button" class="icon-btn" data-drawer-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+            </div>
+            <div class="drawer__body">
+              {%- for filter in collection.filters -%}
+                <details class="filter" open>
+                  <summary class="filter__title">{{ filter.label }} {% render 'icon', name: 'chevron-down' %}</summary>
+                  {%- case filter.type -%}
+                    {%- when 'price_range' -%}
+                      <div class="filter__price">
+                        <label>
+                          <span>{{ 'collections.price_from' | t }}</span>
+                          <input type="number" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | money_without_currency | remove: ',' }}" placeholder="0" min="0" inputmode="decimal">
+                        </label>
+                        <label>
+                          <span>{{ 'collections.price_to' | t }}</span>
+                          <input type="number" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | money_without_currency | remove: ',' }}" placeholder="{{ filter.range_max | money_without_currency | remove: ',' }}" min="0" inputmode="decimal">
+                        </label>
+                      </div>
+                    {%- else -%}
+                      <ul class="filter__list">
+                        {%- for value in filter.values -%}
+                          <li>
+                            <label class="check{% if value.count == 0 and value.active == false %} is-disabled{% endif %}">
+                              <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+                              <span>{{ value.label }}</span>
+                              <span class="check__count tabular">({{ value.count }})</span>
+                            </label>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                  {%- endcase -%}
+                </details>
+              {%- endfor -%}
+            </div>
+            <div class="drawer__footer drawer__footer--row">
+              <a href="{{ collection.url }}?sort_by={{ sort_by }}" class="btn btn--outline">{{ 'collections.clear_all' | t }}</a>
+              <button type="submit" class="btn">{{ 'collections.apply' | t }}</button>
+            </div>
+          </div>
+        </div>
+      {%- endif -%}
+    </form>
+
+    {%- liquid
+      assign active_count = 0
+      for filter in collection.filters
+        assign active_count = active_count | plus: filter.active_values.size
+        if filter.min_value.value or filter.max_value.value
+          assign active_count = active_count | plus: 1
+        endif
+      endfor
+    -%}
+    {%- if active_count > 0 -%}
+      <ul class="active-filters" role="list">
+        {%- for filter in collection.filters -%}
+          {%- for value in filter.active_values -%}
+            <li><a href="{{ value.url_to_remove }}" class="chip">{{ value.label }} {% render 'icon', name: 'close' %}</a></li>
+          {%- endfor -%}
+          {%- if filter.type == 'price_range' -%}
+            {%- if filter.min_value.value or filter.max_value.value -%}
+              <li><a href="{{ filter.url_to_remove }}" class="chip">{{ filter.min_value.value | default: 0 | money }} – {{ filter.max_value.value | default: filter.range_max | money }} {% render 'icon', name: 'close' %}</a></li>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+        <li><a href="{{ collection.url }}?sort_by={{ sort_by }}" class="chip chip--clear">{{ 'collections.clear_all' | t }}</a></li>
+      </ul>
+    {%- endif -%}
+
+    {%- if collection.products.size > 0 -%}
+      <ul class="product-grid" role="list">
+        {%- for product in collection.products -%}
+          <li>{% render 'product-card', product: product %}</li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <div class="empty-state">
+        <p>{{ 'products.no_products' | t }}</p>
+        {%- if active_count > 0 -%}
+          <a class="btn btn--outline" href="{{ collection.url }}">{{ 'collections.clear_all' | t }}</a>
+        {%- else -%}
+          <a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'general.404.cta' | t }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {% render 'pagination', paginate: paginate %}
   </div>
 </section>
+{%- endpaginate -%}
+
 {% schema %}
-{ "name": "Collection", "settings": [] }
+{
+  "name": "Collection",
+  "settings": [
+    { "type": "color", "id": "hero_bg", "label": "Heading background", "default": "#efe4d2" },
+    { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": true },
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 }
+  ]
+}
 {% endschema %}
