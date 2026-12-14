@@ -1,4 +1,4 @@
-/* Glowra theme scripts — no dependencies. */
+/* Rawnaq theme scripts — no dependencies. */
 (function () {
   'use strict';
 

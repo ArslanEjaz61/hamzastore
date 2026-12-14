@@ -1,9 +1,9 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Glowra",
-    "theme_version": "1.1.0",
-    "theme_author": "Hamza Store",
+    "theme_name": "Rawnaq",
+    "theme_version": "1.2.0",
+    "theme_author": "Hamza Awan",
     "theme_documentation_url": "https://github.com/ArslanEjaz61/hamzastore",
     "theme_support_url": "https://github.com/ArslanEjaz61/hamzastore"
   },
@@ -14,19 +14,19 @@
         "type": "text",
         "id": "brand_name",
         "label": "Brand name",
-        "default": "Glowra"
+        "default": "Rawnaq"
       },
       {
         "type": "text",
         "id": "brand_tagline",
         "label": "Brand tagline",
-        "default": "Skincare by Hamza"
+        "default": "by Hamza Awan"
       },
       {
         "type": "image_picker",
         "id": "logo",
         "label": "Logo image",
-        "info": "Leave empty to use the built-in Glowra emblem."
+        "info": "Leave empty to use the built-in Rawnaq emblem."
       },
       {
         "type": "range",
