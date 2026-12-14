@@ -6,9 +6,11 @@
       {%- if block.settings.style == 'video' -%}{%- assign is_video = true -%}{%- endif -%}
       {%- assign default_art = 'hero-' | append: block.settings.default_art | append: '.svg' -%}
       <div class="slide slide--{{ block.settings.text_position }} slide--{{ block.settings.style }}{% if forloop.first %} is-active{% endif %}" style="--slide-bg: {{ block.settings.bg }}; --slide-fg: {{ block.settings.text_color }}; --slide-overlay: {{ block.settings.overlay | divided_by: 100.0 }};" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ slide_count }}" {% unless forloop.first %}aria-hidden="true"{% endunless %} {{ block.shopify_attributes }}>
-        <div class="slide__media">
+        {%- if is_video -%}
+          {%- assign poster = block.settings.image | default: block.settings.video.preview_image -%}
+        {%- endif -%}
+        <div class="slide__media"{% if is_video %} style="--poster: url('{{ 'hero-bg.jpg' | asset_url }}');"{% endif %}>
           {%- if is_video -%}
-            {%- assign poster = block.settings.image | default: block.settings.video.preview_image -%}
             <video class="slide__video" muted playsinline preload="{% if forloop.first %}auto{% else %}metadata{% endif %}"{% if slide_count == 1 %} loop{% endif %}{% if forloop.first %} autoplay{% endif %}
               {% if poster != blank %}poster="{{ poster | image_url: width: 1600 }}"{% else %}poster="{{ 'hero-poster.jpg' | asset_url }}"{% endif %}
               aria-label="{{ block.settings.heading | default: block.settings.eyebrow | escape }}">
