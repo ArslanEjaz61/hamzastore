@@ -1,4 +1,4 @@
-/* Noorish theme scripts — no dependencies. */
+/* Glowra theme scripts — no dependencies. */
 (function () {
   'use strict';
 

@@ -2,8 +2,8 @@
   "current": "Default",
   "presets": {
     "Default": {
-      "brand_name": "Noorish",
-      "brand_tagline": "Natural Skin & Hair Care",
+      "brand_name": "Glowra",
+      "brand_tagline": "Skincare by Hamza",
       "logo_width": 150,
       "color_primary": "#33503f",
       "color_primary_dark": "#243a2d",
@@ -14,7 +14,9 @@
       "color_text": "#1f2620",
       "color_muted": "#6b6f68",
       "cart_drawer": true,
-      "free_shipping_threshold": "2500"
+      "free_shipping_threshold": "2500",
+      "color_blush": "#f4dfcf",
+      "color_header_bg": "#fdf8f2"
     }
   }
 }

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150">
+  <circle cx="150" cy="40" r="34" fill="#f4dfcf"/>
+  <circle cx="150" cy="40" r="29.5" fill="none" stroke="#c0703f" stroke-width="1.4"/>
+  <text x="149" y="52" text-anchor="middle" font-family="Baskervville, Georgia, serif" font-style="italic" font-size="34" fill="#33503f">G</text>
+  <path d="M162 22c4.2 0 7 2 8 5.5-4.1.5-6.8-.9-8-5.5Z" fill="#33503f"/>
+  <text x="150" y="112" text-anchor="middle" font-family="Baskervville, Georgia, serif" font-size="40" fill="#1f2620">Glowra</text>
+  <text x="150" y="135" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="11" letter-spacing="3" fill="#6b6f68">SKINCARE BY HAMZA</text>
+</svg>

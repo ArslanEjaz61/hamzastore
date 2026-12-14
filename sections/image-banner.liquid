@@ -6,7 +6,7 @@
           {%- assign promo_alt = section.settings.image.alt | default: section.settings.heading | escape -%}
           {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1400', alt: promo_alt }}
         {%- else -%}
-          <img src="{{ 'banner-noorish.svg' | asset_url }}" alt="{{ section.settings.heading | escape }}" width="800" height="640" loading="lazy">
+          <img src="{{ 'banner-1.svg' | asset_url }}" alt="{{ section.settings.heading | escape }}" width="800" height="640" loading="lazy">
         {%- endif -%}
       </div>
       <div class="promo__text">

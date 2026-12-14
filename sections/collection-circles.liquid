@@ -1,0 +1,72 @@
+<section class="section section--circles">
+  <div class="container">
+    {%- if section.settings.title != blank -%}
+      <div class="section__head">
+        <h2 class="section__title">{{ section.settings.title }}</h2>
+        {%- if section.settings.subtitle != blank -%}<p class="section__sub">{{ section.settings.subtitle }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+    <ul class="circles" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign col = block.settings.collection
+          assign label = block.settings.label | default: col.title
+          assign url = col.url | default: routes.all_products_collection_url
+          assign ph = forloop.index0 | modulo: 4 | plus: 1
+        -%}
+        <li class="circle" {{ block.shopify_attributes }}>
+          <a href="{{ url }}" class="circle__link">
+            <span class="circle__img" style="--circle-bg: {{ block.settings.bg }};">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 400 | image_tag: loading: 'lazy', alt: '', widths: '200, 300, 400', sizes: '160px' }}
+              {%- elsif col.featured_image -%}
+                {{ col.featured_image | image_url: width: 400 | image_tag: loading: 'lazy', alt: '', widths: '200, 300, 400', sizes: '160px' }}
+              {%- else -%}
+                <img src="{{ 'placeholder-product-' | append: ph | append: '.svg' | asset_url }}" alt="" width="300" height="300" loading="lazy">
+              {%- endif -%}
+              {%- if block.settings.badge != blank -%}<span class="circle__badge">{{ block.settings.badge }}</span>{%- endif -%}
+            </span>
+            <span class="circle__label">{{ label }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop by concern",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Shop by concern" },
+    { "type": "text", "id": "subtitle", "label": "Subheading", "default": "Find the routine your skin is asking for." }
+  ],
+  "blocks": [
+    {
+      "type": "circle",
+      "name": "Circle",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Oily skin" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Square image. Falls back to the collection image." },
+        { "type": "color", "id": "bg", "label": "Circle background", "default": "#f4dfcf" },
+        { "type": "text", "id": "badge", "label": "Badge", "info": "Optional, e.g. New" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Shop by concern",
+      "blocks": [
+        { "type": "circle", "settings": { "label": "Oily & acne", "bg": "#e9ecdf" } },
+        { "type": "circle", "settings": { "label": "Dull skin", "bg": "#f4dfcf" } },
+        { "type": "circle", "settings": { "label": "Dark spots", "bg": "#f3e2d4" } },
+        { "type": "circle", "settings": { "label": "Dry skin", "bg": "#f1e8da" } },
+        { "type": "circle", "settings": { "label": "For men", "bg": "#e9ecdf" } },
+        { "type": "circle", "settings": { "label": "Bundles", "bg": "#f4e3e1", "badge": "40% Off" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

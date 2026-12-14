@@ -1,0 +1,43 @@
+{%- if section.blocks.size > 0 -%}
+<div class="marquee" style="--marquee-bg: {{ section.settings.bg }}; --marquee-fg: {{ section.settings.fg }}; --marquee-speed: {{ section.settings.speed }}s;" aria-label="{{ section.settings.label | escape }}">
+  <div class="marquee__track">
+    {%- for i in (1..2) -%}
+      <ul class="marquee__group" role="list"{% if i == 2 %} aria-hidden="true"{% endif %}>
+        {%- for block in section.blocks -%}
+          <li class="marquee__item" {% if i == 1 %}{{ block.shopify_attributes }}{% endif %}>
+            <span>{{ block.settings.text }}</span>
+            <svg class="marquee__sep" viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M10 1c4.2 4.2 6.3 7.6 6.3 10.8a6.3 6.3 0 0 1-12.6 0C3.7 8.6 5.8 5.2 10 1Z" fill="currentColor"/></svg>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endfor -%}
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Scrolling text",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Accessible name", "default": "Our promises" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#33503f" },
+    { "type": "color", "id": "fg", "label": "Text", "default": "#f8f3ea" },
+    { "type": "range", "id": "speed", "label": "Loop duration", "min": 10, "max": 60, "step": 5, "unit": "s", "default": 30 }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Text", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Cruelty free" } ] }
+  ],
+  "presets": [
+    {
+      "name": "Scrolling text",
+      "blocks": [
+        { "type": "item", "settings": { "text": "Cruelty free" } },
+        { "type": "item", "settings": { "text": "Paraben free" } },
+        { "type": "item", "settings": { "text": "Cash on Delivery" } },
+        { "type": "item", "settings": { "text": "Made for Pakistani weather" } },
+        { "type": "item", "settings": { "text": "Free delivery over Rs.2,500" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

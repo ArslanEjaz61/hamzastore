@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="bg" cx=".72" cy=".45" r=".75">
+      <stop offset="0" stop-color="#3a4a42"/>
+      <stop offset=".55" stop-color="#26332c"/>
+      <stop offset="1" stop-color="#151d19"/>
+    </radialGradient>
+    <linearGradient id="tube" x1="0" x2="1">
+      <stop offset="0" stop-color="#e7ddd0"/><stop offset=".45" stop-color="#fbf8f3"/><stop offset="1" stop-color="#d9ccba"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" x2="1">
+      <stop offset="0" stop-color="#a1572f"/><stop offset=".5" stop-color="#d48a57"/><stop offset="1" stop-color="#94502b"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" x2="1">
+      <stop offset="0" stop-color="#7d4524" stop-opacity=".95"/><stop offset=".4" stop-color="#c27a45"/><stop offset="1" stop-color="#6e3b1e"/>
+    </linearGradient>
+    <linearGradient id="clear" x1="0" x2="1">
+      <stop offset="0" stop-color="#cfd8d2" stop-opacity=".55"/><stop offset=".45" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#b9c5be" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0" x2="1">
+      <stop offset="0" stop-color="#f3e6d8"/><stop offset="1" stop-color="#e3cfb9"/>
+    </linearGradient>
+    <linearGradient id="boxSide" x1="0" x2="1">
+      <stop offset="0" stop-color="#d9c1a7"/><stop offset="1" stop-color="#c9ad90"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b918c"/><stop offset="1" stop-color="#5c625e"/>
+    </linearGradient>
+    <linearGradient id="slab" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3d4842"/><stop offset="1" stop-color="#1e2722"/>
+    </linearGradient>
+    <radialGradient id="bub" cx=".35" cy=".3" r=".7">
+      <stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".25" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/>
+    </radialGradient>
+    <g id="b"><circle r="1" fill="url(#bub)" stroke="#fff" stroke-opacity=".45" stroke-width=".04"/></g>
+  </defs>
+
+  <rect width="1600" height="700" fill="url(#bg)"/>
+  <!-- light speckle texture -->
+  <g fill="#fff" opacity=".05">
+    <circle cx="120" cy="90" r="2"/><circle cx="260" cy="200" r="1.5"/><circle cx="420" cy="120" r="2"/><circle cx="560" cy="300" r="1.5"/>
+    <circle cx="180" cy="420" r="2"/><circle cx="380" cy="520" r="1.5"/><circle cx="640" cy="80" r="2"/><circle cx="700" cy="460" r="1.5"/>
+  </g>
+
+  <!-- slab surface -->
+  <path d="M760 585 1600 560V700H700Z" fill="url(#slab)"/>
+  <path d="M760 585 1600 560" stroke="#5a6660" stroke-width="2"/>
+
+  <!-- shadows -->
+  <g fill="#000" opacity=".35">
+    <ellipse cx="930" cy="592" rx="90" ry="12"/><ellipse cx="1110" cy="590" rx="85" ry="12"/>
+    <ellipse cx="1285" cy="588" rx="70" ry="11"/><ellipse cx="1440" cy="586" rx="80" ry="11"/>
+  </g>
+
+  <!-- stone -->
+  <path d="M1180 590c-10-40 20-70 70-78 60-10 120 5 140 40 8 15 6 30-2 38Z" fill="url(#stone)"/>
+  <path d="M1210 560c30-20 90-26 140-8" stroke="#a9aea9" stroke-opacity=".5" stroke-width="3" fill="none"/>
+
+  <!-- tall box (behind) -->
+  <g>
+    <path d="M1030 590V170l120-16v420Z" fill="url(#box)"/>
+    <path d="M1150 154l40 12v412l-40 12Z" fill="url(#boxSide)"/>
+    <g fill="#33503f" font-family="Baskervville, Georgia, serif">
+      <text x="1090" y="225" text-anchor="middle" font-size="22" font-style="italic">Glowra</text>
+      <text x="1090" y="248" text-anchor="middle" font-size="7.5" font-family="Poppins, Arial, sans-serif" letter-spacing="1" fill="#7a6a58">SKINCARE BY HAMZA</text>
+      <text x="1090" y="330" text-anchor="middle" font-size="40" fill="#c0703f">C</text>
+      <text x="1090" y="370" text-anchor="middle" font-size="15" font-family="Poppins, Arial, sans-serif">Vitamin C</text>
+      <text x="1090" y="390" text-anchor="middle" font-size="12" font-family="Poppins, Arial, sans-serif" fill="#7a6a58">Brightening Serum</text>
+    </g>
+    <rect x="1050" y="430" width="80" height="2" fill="#c0703f" opacity=".6"/>
+  </g>
+
+  <!-- face wash tube (front left) -->
+  <g transform="translate(930 0)">
+    <path d="M-52 588-74 228q-1-12 11-12H63q12 0 11 12L52 588Z" fill="url(#tube)"/>
+    <rect x="-80" y="198" width="160" height="22" rx="4" fill="#d9ccba"/>
+    <g stroke="#b9a991" stroke-opacity=".6" stroke-width="2">
+      <path d="M-66 201v16M-52 201v16M-38 201v16M-24 201v16M-10 201v16M4 201v16M18 201v16M32 201v16M46 201v16M60 201v16"/>
+    </g>
+    <rect x="-56" y="560" width="112" height="40" rx="9" fill="url(#cap)"/>
+    <g text-anchor="middle" font-family="Baskervville, Georgia, serif">
+      <circle cy="272" r="17" fill="#f4dfcf"/>
+      <text y="281" font-size="22" font-style="italic" fill="#33503f">G</text>
+      <text y="322" font-size="20" font-style="italic" fill="#1f2620">Glowra</text>
+      <text y="372" font-size="15" font-family="Poppins, Arial, sans-serif" fill="#c0703f" font-weight="600">Grapefruit</text>
+      <text y="392" font-size="12" font-family="Poppins, Arial, sans-serif" fill="#3a3a36" letter-spacing="1.5">FACE WASH</text>
+      <text y="430" font-size="10" font-family="Poppins, Arial, sans-serif" fill="#6b6f68">Refreshes &amp; tones skin</text>
+      <text y="540" font-size="10" font-family="Poppins, Arial, sans-serif" fill="#6b6f68">125 ml</text>
+    </g>
+    <path d="M-58 240q8 160 12 320" stroke="#fff" stroke-opacity=".5" stroke-width="10" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- dropper bottle on stone -->
+  <g transform="translate(1285 0)">
+    <rect x="-48" y="352" width="96" height="160" rx="18" fill="url(#glass)"/>
+    <rect x="-24" y="320" width="48" height="36" rx="5" fill="#1f2620"/>
+    <path d="M-16 320v-50a16 16 0 0 1 32 0v50Z" fill="#2a2f2b"/>
+    <rect x="-38" y="398" width="76" height="80" rx="5" fill="#fbf6ee"/>
+    <g text-anchor="middle" font-family="Baskervville, Georgia, serif">
+      <text y="422" font-size="14" font-style="italic" fill="#33503f">Glowra</text>
+      <text y="444" font-size="10" font-family="Poppins, Arial, sans-serif" fill="#1f2620">Niacinamide</text>
+      <text y="460" font-size="9" font-family="Poppins, Arial, sans-serif" fill="#6b6f68">10% serum</text>
+    </g>
+    <path d="M-38 368q-3 60 0 130" stroke="#fff" stroke-opacity=".3" stroke-width="6" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- clear serum bottle (right) -->
+  <g transform="translate(1445 0)">
+    <rect x="-55" y="330" width="110" height="256" rx="14" fill="url(#clear)" stroke="#fff" stroke-opacity=".35"/>
+    <rect x="-55" y="430" width="110" height="156" rx="0" fill="#f2e9dc" opacity=".25"/>
+    <rect x="-20" y="290" width="40" height="44" rx="4" fill="#e8dfd2"/>
+    <rect x="-40" y="380" width="80" height="120" rx="4" fill="#ffffff" opacity=".92"/>
+    <g text-anchor="middle" font-family="Baskervville, Georgia, serif">
+      <circle cy="404" r="11" fill="#f4dfcf"/>
+      <text y="410" font-size="14" font-style="italic" fill="#33503f">G</text>
+      <text y="440" font-size="13" font-family="Poppins, Arial, sans-serif" fill="#1f2620" font-weight="600">Retinol</text>
+      <text y="458" font-size="10" font-family="Poppins, Arial, sans-serif" fill="#6b6f68">Night serum</text>
+      <text y="486" font-size="9" font-family="Poppins, Arial, sans-serif" fill="#6b6f68">30 ml</text>
+    </g>
+  </g>
+
+  <!-- cream jar front -->
+  <g transform="translate(1115 0)">
+    <rect x="-75" y="520" width="150" height="70" rx="12" fill="#f6efe5"/>
+    <rect x="-80" y="498" width="160" height="32" rx="8" fill="#c9a24a"/>
+    <rect x="-80" y="498" width="160" height="10" rx="5" fill="#e3c578"/>
+    <text y="563" text-anchor="middle" font-family="Baskervville, Georgia, serif" font-size="15" font-style="italic" fill="#33503f">Glowra · Night Cream</text>
+  </g>
+
+  <!-- grapefruit halves -->
+  <g transform="translate(820 545)">
+    <circle r="58" fill="#e8705a"/>
+    <circle r="50" fill="#f59a84"/>
+    <g stroke="#e8705a" stroke-width="3.2">
+      <path d="M0 0V-48M0 0 34-34M0 0H48M0 0 34 34M0 0V48M0 0-34 34M0 0H-48M0 0-34-34"/>
+    </g>
+    <circle r="7" fill="#fbd2c4"/>
+  </g>
+  <g transform="translate(760 590) rotate(-20)">
+    <ellipse rx="52" ry="34" fill="#e8705a"/>
+    <ellipse rx="44" ry="27" fill="#f2856d"/>
+  </g>
+
+  <!-- leaves -->
+  <g fill="#4f7560">
+    <path d="M1510 300c20-70 70-110 90-110-6 60-40 100-90 110Z"/>
+    <path d="M1480 330c50-45 100-55 120-45-30 40-75 55-120 45Z" fill="#6f8f73"/>
+  </g>
+
+  <!-- bubbles -->
+  <g>
+    <use href="#b" transform="translate(1365 250) scale(26)"/>
+    <use href="#b" transform="translate(1400 205) scale(14)"/>
+    <use href="#b" transform="translate(1330 205) scale(9)"/>
+    <use href="#b" transform="translate(1540 420) scale(20)"/>
+    <use href="#b" transform="translate(1560 370) scale(10)"/>
+    <use href="#b" transform="translate(1000 150) scale(12)"/>
+    <use href="#b" transform="translate(860 300) scale(16)"/>
+    <use href="#b" transform="translate(890 260) scale(7)"/>
+  </g>
+</svg>

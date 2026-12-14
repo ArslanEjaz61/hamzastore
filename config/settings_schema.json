@@ -1,8 +1,8 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Noorish",
-    "theme_version": "1.0.0",
+    "theme_name": "Glowra",
+    "theme_version": "1.1.0",
     "theme_author": "Hamza Store",
     "theme_documentation_url": "https://github.com/ArslanEjaz61/hamzastore",
     "theme_support_url": "https://github.com/ArslanEjaz61/hamzastore"
@@ -10,41 +10,154 @@
   {
     "name": "Brand",
     "settings": [
-      { "type": "text", "id": "brand_name", "label": "Brand name", "default": "Noorish" },
-      { "type": "text", "id": "brand_tagline", "label": "Brand tagline", "default": "Natural Skin & Hair Care" },
-      { "type": "image_picker", "id": "logo", "label": "Logo image", "info": "Leave empty to use the built-in Noorish wordmark." },
-      { "type": "range", "id": "logo_width", "label": "Logo width", "min": 80, "max": 260, "step": 10, "unit": "px", "default": 150 },
-      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "32 x 32px PNG" }
+      {
+        "type": "text",
+        "id": "brand_name",
+        "label": "Brand name",
+        "default": "Glowra"
+      },
+      {
+        "type": "text",
+        "id": "brand_tagline",
+        "label": "Brand tagline",
+        "default": "Skincare by Hamza"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image",
+        "info": "Leave empty to use the built-in Glowra emblem."
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Logo width",
+        "min": 80,
+        "max": 260,
+        "step": 10,
+        "unit": "px",
+        "default": 150
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "32 x 32px PNG"
+      }
     ]
   },
   {
     "name": "Colors",
     "settings": [
-      { "type": "color", "id": "color_primary", "label": "Primary (forest)", "default": "#33503f" },
-      { "type": "color", "id": "color_primary_dark", "label": "Primary hover", "default": "#243a2d" },
-      { "type": "color", "id": "color_accent", "label": "Accent (terracotta)", "default": "#c0703f" },
-      { "type": "color", "id": "color_sale", "label": "Sale badge", "default": "#b5432f" },
-      { "type": "color", "id": "color_cream", "label": "Cream background", "default": "#f8f3ea" },
-      { "type": "color", "id": "color_sand", "label": "Sand background", "default": "#efe4d2" },
-      { "type": "color", "id": "color_text", "label": "Text", "default": "#1f2620" },
-      { "type": "color", "id": "color_muted", "label": "Muted text", "default": "#6b6f68" }
+      {
+        "type": "color",
+        "id": "color_primary",
+        "label": "Primary (forest)",
+        "default": "#33503f"
+      },
+      {
+        "type": "color",
+        "id": "color_primary_dark",
+        "label": "Primary hover",
+        "default": "#243a2d"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent (terracotta)",
+        "default": "#c0703f"
+      },
+      {
+        "type": "color",
+        "id": "color_sale",
+        "label": "Sale badge",
+        "default": "#b5432f"
+      },
+      {
+        "type": "color",
+        "id": "color_cream",
+        "label": "Cream background",
+        "default": "#f8f3ea"
+      },
+      {
+        "type": "color",
+        "id": "color_sand",
+        "label": "Sand background",
+        "default": "#efe4d2"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text",
+        "default": "#1f2620"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "label": "Muted text",
+        "default": "#6b6f68"
+      },
+      {
+        "type": "color",
+        "id": "color_blush",
+        "label": "Blush (announcement, badges)",
+        "default": "#f4dfcf"
+      },
+      {
+        "type": "color",
+        "id": "color_header_bg",
+        "label": "Header background",
+        "default": "#fdf8f2"
+      }
     ]
   },
   {
     "name": "Cart",
     "settings": [
-      { "type": "checkbox", "id": "cart_drawer", "label": "Open cart drawer after add to cart", "default": true },
-      { "type": "text", "id": "free_shipping_threshold", "label": "Free delivery threshold (Rs.)", "default": "2500", "info": "Shows a progress bar in the cart. Leave empty to hide." }
+      {
+        "type": "checkbox",
+        "id": "cart_drawer",
+        "label": "Open cart drawer after add to cart",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "free_shipping_threshold",
+        "label": "Free delivery threshold (Rs.)",
+        "default": "2500",
+        "info": "Shows a progress bar in the cart. Leave empty to hide."
+      }
     ]
   },
   {
     "name": "Social media",
     "settings": [
-      { "type": "url", "id": "social_facebook", "label": "Facebook" },
-      { "type": "url", "id": "social_instagram", "label": "Instagram" },
-      { "type": "url", "id": "social_tiktok", "label": "TikTok" },
-      { "type": "url", "id": "social_youtube", "label": "YouTube" },
-      { "type": "text", "id": "whatsapp_number", "label": "WhatsApp number", "info": "International format without + e.g. 923001234567. Shows a floating chat button." }
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook"
+      },
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok",
+        "label": "TikTok"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube",
+        "label": "YouTube"
+      },
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "WhatsApp number",
+        "info": "International format without + e.g. 923001234567. Shows a floating chat button."
+      }
     ]
   }
 ]

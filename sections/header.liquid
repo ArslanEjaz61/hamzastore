@@ -14,15 +14,18 @@
     </div>
 
     {%- if request.page_type == 'index' -%}<h1 class="header__logo-wrap">{%- else -%}<div class="header__logo-wrap">{%- endif -%}
-      <a href="{{ routes.root_url }}" class="logo">
-        {% render 'logo' %}
+      <a href="{{ routes.root_url }}" class="logo logo--header">
+        {% render 'logo', stacked: true %}
       </a>
     {%- if request.page_type == 'index' -%}</h1>{%- else -%}</div>{%- endif -%}
 
     <div class="header__icons">
+      {%- if section.settings.track_url != blank -%}
+        <a href="{{ section.settings.track_url }}" class="icon-btn header__track" aria-label="{{ section.settings.track_label | escape }}" title="{{ section.settings.track_label | escape }}">{% render 'icon', name: 'truck' %}</a>
+      {%- endif -%}
       <a href="{{ routes.search_url }}" class="icon-btn header__search-link" aria-label="{{ 'general.search.title' | t }}">{% render 'icon', name: 'search' %}</a>
       {%- if shop.customer_accounts_enabled -%}
-        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="icon-btn" aria-label="{{ 'customer.account' | t }}">{% render 'icon', name: 'account' %}</a>
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="icon-btn header__account" aria-label="{{ 'customer.account' | t }}">{% render 'icon', name: 'account' %}</a>
       {%- endif -%}
       <a href="{{ routes.cart_url }}" class="icon-btn cart-link" data-cart-open aria-label="{{ 'general.cart.title' | t }}">
         {% render 'icon', name: 'cart' %}
@@ -35,8 +38,21 @@
     <nav class="header__nav" aria-label="Main">
       <ul class="nav container">
         {%- for link in menu.links -%}
+          {%- liquid
+            assign badge_text = ''
+            assign badge_style = ''
+            assign link_key = link.title | downcase | strip
+            for block in section.blocks
+              assign block_key = block.settings.link_title | downcase | strip
+              if block_key == link_key
+                assign badge_text = block.settings.label
+                assign badge_style = block.settings.style
+              endif
+            endfor
+          -%}
           <li class="nav__item{% if link.links.size > 0 %} nav__item--has-children{% endif %}">
             <a href="{{ link.url }}" class="nav__link{% if link.active or link.child_active %} is-active{% endif %}"{% if link.current %} aria-current="page"{% endif %}>
+              {%- if badge_text != blank -%}<span class="nav__badge nav__badge--{{ badge_style }}">{{ badge_text }}</span>{%- endif -%}
               {{ link.title }}
               {%- if link.links.size > 0 %}{% render 'icon', name: 'chevron-down' %}{% endif -%}
             </a>
@@ -69,10 +85,22 @@
       </form>
       <ul class="mobile-nav">
         {%- for link in menu.links -%}
+          {%- liquid
+            assign badge_text = ''
+            assign badge_style = ''
+            assign link_key = link.title | downcase | strip
+            for block in section.blocks
+              assign block_key = block.settings.link_title | downcase | strip
+              if block_key == link_key
+                assign badge_text = block.settings.label
+                assign badge_style = block.settings.style
+              endif
+            endfor
+          -%}
           <li>
             {%- if link.links.size > 0 -%}
               <details>
-                <summary>{{ link.title }} {% render 'icon', name: 'chevron-down' %}</summary>
+                <summary><span>{{ link.title }}{% if badge_text != blank %} <span class="nav__badge nav__badge--inline nav__badge--{{ badge_style }}">{{ badge_text }}</span>{% endif %}</span> {% render 'icon', name: 'chevron-down' %}</summary>
                 <ul>
                   <li><a href="{{ link.url }}">{{ 'general.view_all' | t }}</a></li>
                   {%- for child in link.links -%}
@@ -81,7 +109,7 @@
                 </ul>
               </details>
             {%- else -%}
-              <a href="{{ link.url }}">{{ link.title }}</a>
+              <a href="{{ link.url }}"><span>{{ link.title }}{% if badge_text != blank %} <span class="nav__badge nav__badge--inline nav__badge--{{ badge_style }}">{{ badge_text }}</span>{% endif %}</span></a>
             {%- endif -%}
           </li>
         {%- endfor -%}
@@ -98,7 +126,35 @@
   "name": "Header",
   "settings": [
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
-    { "type": "checkbox", "id": "sticky", "label": "Sticky header", "default": true }
-  ]
+    { "type": "checkbox", "id": "sticky", "label": "Sticky header", "default": true },
+    { "type": "url", "id": "track_url", "label": "Track order link", "info": "Shows a delivery truck icon in the header when set." },
+    { "type": "text", "id": "track_label", "label": "Track order label", "default": "Track your order" },
+    { "type": "paragraph", "content": "Add 'Menu badge' blocks to show small labels like 'Trending' or '30% Off' above menu items." }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Menu badge",
+      "settings": [
+        { "type": "text", "id": "link_title", "label": "Menu item title", "info": "Must match the menu item's title exactly, e.g. Best Sellers", "default": "Best Sellers" },
+        { "type": "text", "id": "label", "label": "Badge text", "default": "Hot" },
+        { "type": "select", "id": "style", "label": "Badge color", "options": [
+          { "value": "accent", "label": "Terracotta" },
+          { "value": "sale", "label": "Red" },
+          { "value": "primary", "label": "Green" },
+          { "value": "blush", "label": "Blush" }
+        ], "default": "accent" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "badge", "settings": { "link_title": "New Arrivals", "label": "Trending", "style": "primary" } },
+      { "type": "badge", "settings": { "link_title": "Best Sellers", "label": "Hot", "style": "sale" } },
+      { "type": "badge", "settings": { "link_title": "Face Wash", "label": "30% Off", "style": "accent" } },
+      { "type": "badge", "settings": { "link_title": "Bundles", "label": "40% Off", "style": "accent" } },
+      { "type": "badge", "settings": { "link_title": "Catalog", "label": "Sale", "style": "sale" } }
+    ]
+  }
 }
 {% endschema %}

@@ -3,6 +3,24 @@
     "slideshow": {
       "type": "slideshow",
       "blocks": {
+        "slide-sale": {
+          "type": "slide",
+          "settings": {
+            "default_art": "3",
+            "style": "sale",
+            "bg": "#1d2a23",
+            "text_color": "#ffffff",
+            "overlay": 0,
+            "text_position": "left",
+            "eyebrow": "Winter glow sale",
+            "heading": "On all skincare",
+            "deal_before": "up to",
+            "big_number": "45%",
+            "deal_after": "off",
+            "text": "",
+            "button_label": "Shop the sale"
+          }
+        },
         "slide-1": {
           "type": "slide",
           "settings": {
@@ -12,7 +30,10 @@
             "eyebrow": "Plant-powered skincare",
             "heading": "Clean skin starts with nature",
             "text": "Gentle face washes made with rice water, neem and vitamin C.",
-            "button_label": "Shop face wash"
+            "button_label": "Shop face wash",
+            "style": "classic",
+            "text_color": "#1f2620",
+            "overlay": 0
           }
         },
         "slide-2": {
@@ -24,63 +45,331 @@
             "eyebrow": "Bundle & save",
             "heading": "Your full glow routine, up to 40% off",
             "text": "Face wash, serum and gel, picked to work together.",
-            "button_label": "Shop bundles"
+            "button_label": "Shop bundles",
+            "style": "classic",
+            "text_color": "#1f2620",
+            "overlay": 0
           }
         }
       },
-      "block_order": ["slide-1", "slide-2"],
-      "settings": { "autoplay": true, "speed": 6 }
+      "block_order": [
+        "slide-sale",
+        "slide-1",
+        "slide-2"
+      ],
+      "settings": {
+        "autoplay": true,
+        "speed": 6
+      }
     },
     "trust": {
       "type": "trust-bar",
       "blocks": {
-        "t1": { "type": "item", "settings": { "icon": "truck", "title": "Nationwide delivery", "text": "3–5 working days" } },
-        "t2": { "type": "item", "settings": { "icon": "cash", "title": "Cash on Delivery", "text": "Pay when it arrives" } },
-        "t3": { "type": "item", "settings": { "icon": "return", "title": "Easy returns", "text": "Within 7 days" } },
-        "t4": { "type": "item", "settings": { "icon": "shield", "title": "100% authentic", "text": "Direct from the brand" } }
+        "t1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Nationwide delivery",
+            "text": "3–5 working days"
+          }
+        },
+        "t2": {
+          "type": "item",
+          "settings": {
+            "icon": "cash",
+            "title": "Cash on Delivery",
+            "text": "Pay when it arrives"
+          }
+        },
+        "t3": {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "title": "Easy returns",
+            "text": "Within 7 days"
+          }
+        },
+        "t4": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "title": "100% authentic",
+            "text": "Direct from the brand"
+          }
+        }
       },
-      "block_order": ["t1", "t2", "t3", "t4"]
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ]
     },
     "bundles": {
       "type": "featured-collection",
-      "settings": { "title": "Exclusive Bundles", "subtitle": "Complete routines at a better price.", "limit": 4, "layout": "grid", "tinted": false, "show_view_all": true }
+      "settings": {
+        "title": "Exclusive Bundles",
+        "subtitle": "Complete routines at a better price.",
+        "limit": 4,
+        "layout": "grid",
+        "tinted": false,
+        "show_view_all": true
+      }
     },
     "promo": {
       "type": "image-banner",
-      "settings": { "image_position": "left", "bg": "#efe4d2" }
+      "settings": {
+        "image_position": "left",
+        "bg": "#efe4d2"
+      }
     },
     "best-sellers": {
       "type": "featured-collection",
-      "settings": { "title": "Best Sellers", "subtitle": "The face washes everyone keeps coming back to.", "limit": 8, "layout": "grid", "tinted": false, "show_view_all": true }
+      "settings": {
+        "title": "Best Sellers",
+        "subtitle": "The face washes everyone keeps coming back to.",
+        "limit": 8,
+        "layout": "grid",
+        "tinted": false,
+        "show_view_all": true
+      }
     },
     "community": {
       "type": "featured-collection",
-      "settings": { "title": "Loved by the Community", "limit": 8, "layout": "carousel", "tinted": true, "show_view_all": false }
+      "settings": {
+        "title": "Loved by the Community",
+        "limit": 8,
+        "layout": "carousel",
+        "tinted": true,
+        "show_view_all": false
+      }
     },
     "values": {
       "type": "brand-values",
       "blocks": {
-        "v1": { "type": "value", "settings": { "icon": "rabbit", "title": "Cruelty Free", "text": "Never tested on animals." } },
-        "v2": { "type": "value", "settings": { "icon": "drop", "title": "Sulphate Free", "text": "Cleans without the squeak." } },
-        "v3": { "type": "value", "settings": { "icon": "flask", "title": "Paraben Free", "text": "No harsh preservatives." } },
-        "v4": { "type": "value", "settings": { "icon": "heart-leaf", "title": "Non Toxic", "text": "Safe for daily use." } },
-        "v5": { "type": "value", "settings": { "icon": "recycle", "title": "Recyclable", "text": "Bottles you can recycle." } },
-        "v6": { "type": "value", "settings": { "icon": "leaf", "title": "Plant Based", "text": "Botanical actives first." } }
+        "v1": {
+          "type": "value",
+          "settings": {
+            "icon": "rabbit",
+            "title": "Cruelty Free",
+            "text": "Never tested on animals."
+          }
+        },
+        "v2": {
+          "type": "value",
+          "settings": {
+            "icon": "drop",
+            "title": "Sulphate Free",
+            "text": "Cleans without the squeak."
+          }
+        },
+        "v3": {
+          "type": "value",
+          "settings": {
+            "icon": "flask",
+            "title": "Paraben Free",
+            "text": "No harsh preservatives."
+          }
+        },
+        "v4": {
+          "type": "value",
+          "settings": {
+            "icon": "heart-leaf",
+            "title": "Non Toxic",
+            "text": "Safe for daily use."
+          }
+        },
+        "v5": {
+          "type": "value",
+          "settings": {
+            "icon": "recycle",
+            "title": "Recyclable",
+            "text": "Bottles you can recycle."
+          }
+        },
+        "v6": {
+          "type": "value",
+          "settings": {
+            "icon": "leaf",
+            "title": "Plant Based",
+            "text": "Botanical actives first."
+          }
+        }
       },
-      "block_order": ["v1", "v2", "v3", "v4", "v5", "v6"],
-      "settings": { "title": "Find your perfect match", "subtitle": "What goes into every bottle, and what never does." }
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4",
+        "v5",
+        "v6"
+      ],
+      "settings": {
+        "title": "Find your perfect match",
+        "subtitle": "What goes into every bottle, and what never does."
+      }
     },
     "faq": {
       "type": "faq",
       "blocks": {
-        "q1": { "type": "question", "settings": { "question": "How long does delivery take?", "answer": "<p>Orders are dispatched within 24–48 hours. Delivery takes 3–5 working days in major cities and up to 7 days elsewhere in Pakistan.</p>" } },
-        "q2": { "type": "question", "settings": { "question": "Do you offer Cash on Delivery?", "answer": "<p>Yes, Cash on Delivery is available all over Pakistan.</p>" } },
-        "q3": { "type": "question", "settings": { "question": "What is your return policy?", "answer": "<p>Unused items in their original packaging can be returned within 7 days of delivery. Contact us with your order number to start a return.</p>" } },
-        "q4": { "type": "question", "settings": { "question": "Which face wash is right for my skin?", "answer": "<p>Neem &amp; tea tree suits oily and acne-prone skin, rice water suits dull or uneven skin, and vitamin C suits tired skin that needs a brighter look.</p>" } }
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Orders are dispatched within 24–48 hours. Delivery takes 3–5 working days in major cities and up to 7 days elsewhere in Pakistan.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Do you offer Cash on Delivery?",
+            "answer": "<p>Yes, Cash on Delivery is available all over Pakistan.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>Unused items in their original packaging can be returned within 7 days of delivery. Contact us with your order number to start a return.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Which face wash is right for my skin?",
+            "answer": "<p>Neem &amp; tea tree suits oily and acne-prone skin, rice water suits dull or uneven skin, and vitamin C suits tired skin that needs a brighter look.</p>"
+          }
+        }
       },
-      "block_order": ["q1", "q2", "q3", "q4"],
-      "settings": { "title": "Frequently asked questions", "subtitle": "Everything you need to know about ordering." }
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {
+        "title": "Frequently asked questions",
+        "subtitle": "Everything you need to know about ordering."
+      }
+    },
+    "circles": {
+      "type": "collection-circles",
+      "blocks": {
+        "c1": {
+          "type": "circle",
+          "settings": {
+            "label": "Oily & acne",
+            "bg": "#e9ecdf"
+          }
+        },
+        "c2": {
+          "type": "circle",
+          "settings": {
+            "label": "Dull skin",
+            "bg": "#f4dfcf"
+          }
+        },
+        "c3": {
+          "type": "circle",
+          "settings": {
+            "label": "Dark spots",
+            "bg": "#f3e2d4"
+          }
+        },
+        "c4": {
+          "type": "circle",
+          "settings": {
+            "label": "Dry skin",
+            "bg": "#f1e8da"
+          }
+        },
+        "c5": {
+          "type": "circle",
+          "settings": {
+            "label": "For men",
+            "bg": "#e9ecdf"
+          }
+        },
+        "c6": {
+          "type": "circle",
+          "settings": {
+            "label": "Bundles",
+            "bg": "#f4e3e1",
+            "badge": "40% Off"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "settings": {
+        "title": "Shop by concern",
+        "subtitle": "Find the routine your skin is asking for."
+      }
+    },
+    "marquee": {
+      "type": "marquee",
+      "blocks": {
+        "m1": {
+          "type": "item",
+          "settings": {
+            "text": "Cruelty free"
+          }
+        },
+        "m2": {
+          "type": "item",
+          "settings": {
+            "text": "Paraben free"
+          }
+        },
+        "m3": {
+          "type": "item",
+          "settings": {
+            "text": "Cash on Delivery"
+          }
+        },
+        "m4": {
+          "type": "item",
+          "settings": {
+            "text": "Made for Pakistani weather"
+          }
+        },
+        "m5": {
+          "type": "item",
+          "settings": {
+            "text": "Free delivery over Rs.2,500"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3",
+        "m4",
+        "m5"
+      ],
+      "settings": {
+        "bg": "#33503f",
+        "fg": "#f8f3ea",
+        "speed": 30
+      }
     }
   },
-  "order": ["slideshow", "trust", "bundles", "promo", "best-sellers", "community", "values", "faq"]
+  "order": [
+    "slideshow",
+    "marquee",
+    "circles",
+    "bundles",
+    "promo",
+    "best-sellers",
+    "trust",
+    "community",
+    "values",
+    "faq"
+  ]
 }
