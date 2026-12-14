@@ -225,6 +225,17 @@
     var autoplay = root.getAttribute('data-autoplay') === 'true' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var speed = Number(root.getAttribute('data-speed')) || 6000;
 
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function videoOf(i) { return slides[i].querySelector('video'); }
+    function playActive() {
+      slides.forEach(function (s, i) {
+        var v = videoOf(i);
+        if (!v) return;
+        if (i === index && !reduce) { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else v.pause();
+      });
+    }
     function go(n) {
       slides[index].classList.remove('is-active');
       slides[index].setAttribute('aria-hidden', 'true');
@@ -233,15 +244,26 @@
       slides[index].classList.add('is-active');
       slides[index].removeAttribute('aria-hidden');
       if (dots[index]) dots[index].classList.add('is-active');
+      playActive();
+      start();
     }
-    function start() { if (autoplay) { stop(); timer = setInterval(function () { go(index + 1); }, speed); } }
-    function stop() { if (timer) clearInterval(timer); }
+    function stop() { if (timer) clearInterval(timer); timer = null; }
+    // A video slide plays to its end, then the next slide shows; other slides use the timer.
+    function start() {
+      stop();
+      if (!autoplay || videoOf(index)) return;
+      timer = setInterval(function () { go(index + 1); }, speed);
+    }
+    slides.forEach(function (s, i) {
+      var v = videoOf(i);
+      if (v) v.addEventListener('ended', function () { if (autoplay && i === index) go(index + 1); });
+    });
 
     var prev = $('[data-slide-prev]', root);
     var next = $('[data-slide-next]', root);
-    if (prev) prev.addEventListener('click', function () { go(index - 1); start(); });
-    if (next) next.addEventListener('click', function () { go(index + 1); start(); });
-    dots.forEach(function (d) { d.addEventListener('click', function () { go(Number(d.getAttribute('data-slide-to'))); start(); }); });
+    if (prev) prev.addEventListener('click', function () { go(index - 1); });
+    if (next) next.addEventListener('click', function () { go(index + 1); });
+    dots.forEach(function (d) { d.addEventListener('click', function () { go(Number(d.getAttribute('data-slide-to'))); }); });
 
     // swipe
     var x0 = null;
@@ -249,7 +271,7 @@
     root.addEventListener('touchend', function (e) {
       if (x0 === null) return;
       var dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 40) { go(dx < 0 ? index + 1 : index - 1); start(); }
+      if (Math.abs(dx) > 40) { go(dx < 0 ? index + 1 : index - 1); }
       x0 = null;
     });
 

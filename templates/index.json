@@ -3,6 +3,15 @@
     "slideshow": {
       "type": "slideshow",
       "blocks": {
+        "slide-video": {
+          "type": "slide",
+          "settings": {
+            "style": "video",
+            "bg": "#f4ece0",
+            "button_label": "Shop bundles",
+            "heading": "Rawnaq by Hamza Awan"
+          }
+        },
         "slide-sale": {
           "type": "slide",
           "settings": {
@@ -53,6 +62,7 @@
         }
       },
       "block_order": [
+        "slide-video",
         "slide-sale",
         "slide-1",
         "slide-2"

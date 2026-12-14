@@ -2,10 +2,25 @@
 <section class="slideshow" data-slideshow data-autoplay="{{ section.settings.autoplay }}" data-speed="{{ section.settings.speed | times: 1000 }}" aria-roledescription="carousel" aria-label="{{ section.settings.label | escape }}">
   <div class="slideshow__track">
     {%- for block in section.blocks -%}
+      {%- assign is_video = false -%}
+      {%- if block.settings.style == 'video' -%}{%- assign is_video = true -%}{%- endif -%}
       {%- assign default_art = 'hero-' | append: block.settings.default_art | append: '.svg' -%}
       <div class="slide slide--{{ block.settings.text_position }} slide--{{ block.settings.style }}{% if forloop.first %} is-active{% endif %}" style="--slide-bg: {{ block.settings.bg }}; --slide-fg: {{ block.settings.text_color }}; --slide-overlay: {{ block.settings.overlay | divided_by: 100.0 }};" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ slide_count }}" {% unless forloop.first %}aria-hidden="true"{% endunless %} {{ block.shopify_attributes }}>
         <div class="slide__media">
-          {%- if block.settings.image != blank -%}
+          {%- if is_video -%}
+            {%- assign poster = block.settings.image | default: block.settings.video.preview_image -%}
+            <video class="slide__video" muted playsinline preload="{% if forloop.first %}auto{% else %}metadata{% endif %}"{% if slide_count == 1 %} loop{% endif %}{% if forloop.first %} autoplay{% endif %}
+              {% if poster != blank %}poster="{{ poster | image_url: width: 1600 }}"{% else %}poster="{{ 'hero-poster.jpg' | asset_url }}"{% endif %}
+              aria-label="{{ block.settings.heading | default: block.settings.eyebrow | escape }}">
+              {%- if block.settings.video != blank -%}
+                {%- for source in block.settings.video.sources -%}
+                  {%- if source.format == 'mp4' -%}<source src="{{ source.url }}" type="{{ source.mime_type }}">{%- endif -%}
+                {%- endfor -%}
+              {%- else -%}
+                <source src="{{ 'hero.mp4' | asset_url }}" type="video/mp4">
+              {%- endif -%}
+            </video>
+          {%- elsif block.settings.image != blank -%}
             {%- liquid
               assign img_loading = 'lazy'
               if forloop.first
@@ -17,6 +32,10 @@
             <img class="slide__img" src="{{ default_art | asset_url }}" alt="{{ block.settings.heading | escape }}" width="1600" height="700" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
           {%- endif -%}
         </div>
+        {%- if is_video and block.settings.button_link != blank -%}
+          <a class="slide__cover-link" href="{{ block.settings.button_link }}" aria-label="{{ block.settings.button_label | default: block.settings.heading | escape }}"></a>
+        {%- endif -%}
+        {%- unless is_video -%}
         <div class="slide__content container">
           <div class="slide__text">
             {%- if block.settings.eyebrow != blank -%}<p class="eyebrow slide__eyebrow">{{ block.settings.eyebrow }}</p>{%- endif -%}
@@ -34,6 +53,7 @@
             {%- endif -%}
           </div>
         </div>
+        {%- endunless -%}
       </div>
     {%- endfor -%}
   </div>
@@ -63,7 +83,7 @@
       "type": "slide",
       "name": "Slide",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Image", "info": "2400 x 1050px recommended. Leave empty to use the built-in illustration." },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "2400 x 1050px recommended. For Video style this is the poster shown before the video loads." },
         { "type": "select", "id": "default_art", "label": "Built-in illustration", "options": [
           { "value": "1", "label": "Face wash duo (light)" },
           { "value": "2", "label": "Bundle set (light)" },
@@ -71,8 +91,10 @@
         ], "default": "1" },
         { "type": "select", "id": "style", "label": "Style", "options": [
           { "value": "classic", "label": "Classic" },
-          { "value": "sale", "label": "Big sale" }
+          { "value": "sale", "label": "Big sale" },
+          { "value": "video", "label": "Video (full banner, no text overlay)" }
         ], "default": "classic" },
+        { "type": "video", "id": "video", "label": "Video (Video style)", "info": "Optional. Upload via Content → Files. Leave empty to use the bundled hero video." },
         { "type": "color", "id": "bg", "label": "Background color", "default": "#f8f3ea" },
         { "type": "color", "id": "text_color", "label": "Text color", "default": "#1f2620" },
         { "type": "range", "id": "overlay", "label": "Image darkening", "min": 0, "max": 70, "step": 5, "unit": "%", "default": 0 },
