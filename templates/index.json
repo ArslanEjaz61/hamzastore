@@ -88,7 +88,7 @@
       "type": "image-banner",
       "settings": {
         "image_position": "left",
-        "bg": "#efe4d2"
+        "bg": "#ece4d6"
       }
     },
     "best-sellers": {
@@ -227,42 +227,42 @@
           "type": "circle",
           "settings": {
             "label": "Oily & acne",
-            "bg": "#e9ecdf"
+            "bg": "#efeae0"
           }
         },
         "c2": {
           "type": "circle",
           "settings": {
             "label": "Dull skin",
-            "bg": "#f4dfcf"
+            "bg": "#f1ebdd"
           }
         },
         "c3": {
           "type": "circle",
           "settings": {
             "label": "Dark spots",
-            "bg": "#f3e2d4"
+            "bg": "#ecefe6"
           }
         },
         "c4": {
           "type": "circle",
           "settings": {
             "label": "Dry skin",
-            "bg": "#f1e8da"
+            "bg": "#e9e6e0"
           }
         },
         "c5": {
           "type": "circle",
           "settings": {
             "label": "For men",
-            "bg": "#e9ecdf"
+            "bg": "#efeae0"
           }
         },
         "c6": {
           "type": "circle",
           "settings": {
             "label": "Bundles",
-            "bg": "#f4e3e1",
+            "bg": "#f1ebdd",
             "badge": "40% Off"
           }
         }
@@ -322,8 +322,8 @@
         "m5"
       ],
       "settings": {
-        "bg": "#33503f",
-        "fg": "#f8f3ea",
+        "bg": "#142a22",
+        "fg": "#d9bd86",
         "speed": 30
       }
     }

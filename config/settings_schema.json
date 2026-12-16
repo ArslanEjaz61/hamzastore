@@ -52,62 +52,62 @@
       {
         "type": "color",
         "id": "color_primary",
-        "label": "Primary (forest)",
-        "default": "#33503f"
+        "label": "Primary (deep green)",
+        "default": "#1f3d32"
       },
       {
         "type": "color",
         "id": "color_primary_dark",
-        "label": "Primary hover",
-        "default": "#243a2d"
+        "label": "Primary hover / footer",
+        "default": "#142a22"
       },
       {
         "type": "color",
         "id": "color_accent",
-        "label": "Accent (terracotta)",
-        "default": "#c0703f"
+        "label": "Accent (gold)",
+        "default": "#9a7646"
       },
       {
         "type": "color",
         "id": "color_sale",
         "label": "Sale badge",
-        "default": "#b5432f"
+        "default": "#a8382c"
       },
       {
         "type": "color",
         "id": "color_cream",
-        "label": "Cream background",
-        "default": "#f8f3ea"
+        "label": "Ivory background",
+        "default": "#f7f3ec"
       },
       {
         "type": "color",
         "id": "color_sand",
         "label": "Sand background",
-        "default": "#efe4d2"
+        "default": "#ece4d6"
       },
       {
         "type": "color",
         "id": "color_text",
         "label": "Text",
-        "default": "#1f2620"
+        "default": "#1c211e"
       },
       {
         "type": "color",
         "id": "color_muted",
         "label": "Muted text",
-        "default": "#6b6f68"
+        "default": "#686d68"
       },
       {
         "type": "color",
         "id": "color_blush",
-        "label": "Blush (announcement, badges)",
-        "default": "#f4dfcf"
+        "label": "Soft gold tint",
+        "default": "#efe6d3"
       },
       {
         "type": "color",
         "id": "color_header_bg",
         "label": "Header background",
-        "default": "#fdf8f2"
+        "default": "#ffffff"
       }
     ]
   },

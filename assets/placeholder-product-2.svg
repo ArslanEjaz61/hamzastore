@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
   <defs>
-    <linearGradient id="b" x1="0" x2="1"><stop offset="0" stop-color="#a1572f"/><stop offset=".45" stop-color="#d0824f"/><stop offset="1" stop-color="#a1572f"/></linearGradient>
+    <linearGradient id="b" x1="0" x2="1"><stop offset="0" stop-color="#7d5f33"/><stop offset=".45" stop-color="#b08d57"/><stop offset="1" stop-color="#7d5f33"/></linearGradient>
     <linearGradient id="c" x1="0" x2="1"><stop offset="0" stop-color="#e9dcc6"/><stop offset=".5" stop-color="#fbf6ee"/><stop offset="1" stop-color="#dfd0b7"/></linearGradient>
   </defs>
-  <rect width="600" height="600" fill="#f3e2d4"/>
+  <rect width="600" height="600" fill="#f4ecdd"/>
   <circle cx="300" cy="300" r="190" fill="#ffffff" opacity=".45"/>
   <ellipse cx="300" cy="512" rx="80" ry="12" fill="#3b2a18" opacity=".13"/>
   <path d="M245 462 225 150q-1-12 11-12h128q12 0 11 12l-20 312Z" fill="url(#b)"/>
-  <rect x="218" y="122" width="164" height="22" rx="4" fill="#a1572f"/>
+  <rect x="218" y="122" width="164" height="22" rx="4" fill="#7d5f33"/>
   <rect x="241" y="455" width="118" height="58" rx="12" fill="url(#c)"/>
   <path d="M250 165q6 150 8 285" stroke="#fff" stroke-opacity=".18" stroke-width="10" stroke-linecap="round" fill="none"/>
   <g fill="#f8f3ea" text-anchor="middle">
