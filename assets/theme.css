@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Rawnaq theme — tokens, base, components
+   Mushoor theme — tokens, base, components
    ========================================================================== */
 :root {
   --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -684,11 +684,35 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--c
 
 /* ---------- whatsapp ---------- */
 .whatsapp-float {
-  position: fixed; right: 20px; bottom: 20px; z-index: 80; display: grid; place-items: center;
-  width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: #fff; box-shadow: var(--shadow);
+  position: fixed; right: 18px; bottom: 18px; z-index: 80; display: flex; align-items: center; gap: 10px;
+  text-decoration: none; color: #fff;
+}
+.whatsapp-float__icon {
+  position: relative; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%;
+  background: #25d366; box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45), 0 2px 6px rgba(0, 0, 0, 0.18);
   transition: transform 160ms var(--ease);
 }
-.whatsapp-float:hover { transform: scale(1.06); }
+.whatsapp-float__icon::before {
+  content: ''; position: absolute; inset: 0; border-radius: 50%; background: #25d366; z-index: -1;
+  animation: wa-pulse 2.4s ease-out infinite;
+}
+.whatsapp-float__label {
+  padding: 8px 14px; border-radius: var(--radius-pill); background: #fff; color: var(--c-text);
+  font-size: 13px; font-weight: 500; box-shadow: var(--shadow-sm);
+  opacity: 0; transform: translateX(8px); pointer-events: none;
+  transition-property: opacity, transform; transition-duration: 200ms;
+}
+.whatsapp-float:hover .whatsapp-float__label, .whatsapp-float:focus-visible .whatsapp-float__label { opacity: 1; transform: none; }
+.whatsapp-float:hover .whatsapp-float__icon { transform: scale(1.06); }
+@keyframes wa-pulse { 0% { transform: scale(1); opacity: 0.55; } 70%, 100% { transform: scale(1.55); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .whatsapp-float__icon::before { animation: none; } }
+@media (max-width: 749px) { .whatsapp-float { right: 14px; bottom: 14px; } .whatsapp-float__label { display: none; } .whatsapp-float__icon { width: 54px; height: 54px; } }
+
+/* product: COD + WhatsApp order buttons */
+.product-form__cod, .product-form__wa { margin-top: var(--space-3); }
+.product-form__cod .icon, .product-form__wa .icon { width: 20px; height: 20px; }
+.btn--whatsapp { background: #25d366; border-color: #25d366; color: #fff; }
+.btn--whatsapp:hover { background: #1ebe5b; border-color: #1ebe5b; }
 
 /* ---------- password ---------- */
 .password-page { min-height: 100vh; display: grid; place-items: center; background: var(--c-cream); text-align: center; padding: var(--space-6) 20px; }
@@ -775,18 +799,18 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--c
   .header__top { gap: var(--space-2); }
 }
 
-/* video slide: the video carries its own headline/branding, so it is never cropped.
+/* Full-banner slides (image or video): the artwork carries its own text, so it is never cropped.
    Desktop: fits in the first screen (viewport height minus announcement + header);
-   spare width is filled with a blurred copy of the poster so it still spans edge to edge. */
-.slide--video { display: block; }
-.slide--video .slide__media { position: relative; inset: auto; width: 100%; aspect-ratio: 16 / 9; height: auto; overflow: hidden; background: var(--slide-bg, #f4ece0); }
-.slide--video .slide__media::before {
+   spare width is filled with a blurred copy of the artwork so the banner still spans edge to edge. */
+.slide--full { display: block; }
+.slide--full .slide__media { position: relative; inset: auto; width: 100%; aspect-ratio: 16 / 9; height: auto; overflow: hidden; background: var(--slide-bg, #f4ece0); }
+.slide--full .slide__media::before {
   content: ''; position: absolute; inset: -40px; background: var(--poster) center / cover no-repeat;
-  filter: blur(24px); transform: scale(1.1);
+  filter: blur(28px); transform: scale(1.1);
 }
-.slide--video .slide__media::after { content: ''; position: absolute; inset: auto 0 0 0; height: 7.8%; background: #1b3129; z-index: 0; }
-.slide__video { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; display: block; }
-.slide__cover-link { position: absolute; inset: 0; z-index: 1; }
+.slide--full .slide__media::after { display: none; }
+.slide__banner-img, .slide__video { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; display: block; }
+.slide__cover-link { position: absolute; inset: 0; z-index: 2; }
 @media (min-width: 750px) {
-  .slide--video .slide__media { aspect-ratio: auto; height: clamp(320px, calc(100vh - 230px), 56.25vw); }
+  .slide--full .slide__media { aspect-ratio: auto; height: clamp(320px, calc(100vh - 230px), 56.25vw); }
 }

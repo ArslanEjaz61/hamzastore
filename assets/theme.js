@@ -1,4 +1,4 @@
-/* Rawnaq theme scripts — no dependencies. */
+/* Mushoor theme scripts — no dependencies. */
 (function () {
   'use strict';
 
@@ -173,6 +173,8 @@
   document.addEventListener('submit', function (e) {
     var form = e.target.closest('.js-product-form');
     if (!form || !T.cartDrawer || !window.fetch) return;
+    // Cash on Delivery / checkout button: let the browser post the form and go to checkout.
+    if (e.submitter && e.submitter.name === 'checkout') return;
     e.preventDefault();
 
     var button = $('[type="submit"]', form);
@@ -325,11 +327,29 @@
     }
     thumbs.forEach(function (t) { t.addEventListener('click', function () { showMedia(t.getAttribute('data-thumb')); }); });
 
+    /* "Order on WhatsApp": build the message from the chosen variant + quantity */
+    var wa = $('[data-wa-order]', section);
+    if (wa && T.whatsapp) {
+      wa.addEventListener('click', function () {
+        var form = $('.js-product-form', section);
+        var idEl = form && $('[data-variant-id]', form);
+        var qtyEl = form && $('input[name="quantity"]', form);
+        var variant = product && product.variants.filter(function (v) { return String(v.id) === (idEl && idEl.value); })[0];
+        var lines = [T.whatsappMessage || 'Hello!', product ? product.title : document.title];
+        if (variant && variant.title && variant.title !== 'Default Title') lines.push('Option: ' + variant.title);
+        lines.push('Quantity: ' + ((qtyEl && qtyEl.value) || 1));
+        if (variant) lines.push('Price: ' + formatMoney(variant.price));
+        lines.push(window.location.origin + (product ? '/products/' + product.handle : window.location.pathname));
+        wa.href = 'https://wa.me/' + T.whatsapp + '?text=' + encodeURIComponent(lines.join('\n'));
+      });
+    }
+
     if (!product || !product.variants || product.variants.length < 2) return;
 
     var form = $('.js-product-form', section);
     var idInput = $('[data-variant-id]', section);
     var addBtn = $('[data-add-button]', section);
+    var codBtn = $('[data-cod-button]', section);
     var priceCurrent = $('[data-price-current]', section);
     var priceCompare = $('[data-price-compare]', section);
     var priceWrap = $('[data-price]', section);
@@ -354,12 +374,14 @@
 
       if (!variant) {
         addBtn.disabled = true;
+        if (codBtn) codBtn.disabled = true;
         addBtn.textContent = S.unavailable;
         return;
       }
 
       idInput.value = variant.id;
       addBtn.disabled = !variant.available;
+      if (codBtn) codBtn.disabled = !variant.available;
       addBtn.textContent = variant.available ? S.addToCart : S.soldOut;
 
       priceCurrent.textContent = formatMoney(variant.price);

@@ -51,6 +51,8 @@
       window.theme = {
         moneyFormat: {{ shop.money_format | json }},
         cartDrawer: {{ settings.cart_drawer | json }},
+        whatsapp: {{ settings.whatsapp_number | json }},
+        whatsappMessage: {{ settings.whatsapp_message | json }},
         freeShippingThreshold: {{ settings.free_shipping_threshold | default: '0' | plus: 0 | times: 100 | json }},
         routes: {
           cart: {{ routes.cart_url | json }},
@@ -89,8 +91,17 @@
     {% render 'cart-drawer' %}
 
     {%- if settings.whatsapp_number != blank -%}
-      <a class="whatsapp-float" href="https://wa.me/{{ settings.whatsapp_number }}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-        {% render 'icon', name: 'whatsapp' %}
+      {%- liquid
+        assign wa_query = settings.whatsapp_message | default: 'Hello!' | url_encode
+        if request.page_type == 'product'
+          assign wa_title = product.title | url_encode
+          assign wa_link = shop.url | append: product.url | url_encode
+          assign wa_query = wa_query | append: '%0A' | append: wa_title | append: '%0A' | append: wa_link
+        endif
+      -%}
+      <a class="whatsapp-float" href="https://wa.me/{{ settings.whatsapp_number }}?text={{ wa_query }}" target="_blank" rel="noopener" aria-label="{{ 'general.whatsapp_label' | t }}">
+        <span class="whatsapp-float__label">{{ 'general.whatsapp_chat' | t }}</span>
+        <span class="whatsapp-float__icon">{% render 'icon', name: 'whatsapp' %}</span>
       </a>
     {%- endif -%}
   </body>

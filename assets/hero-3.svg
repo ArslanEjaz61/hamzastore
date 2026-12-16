@@ -61,8 +61,8 @@
     <path d="M1030 590V170l120-16v420Z" fill="url(#box)"/>
     <path d="M1150 154l40 12v412l-40 12Z" fill="url(#boxSide)"/>
     <g fill="#33503f" font-family="Baskervville, Georgia, serif">
-      <text x="1090" y="225" text-anchor="middle" font-size="22" font-style="italic">Rawnaq</text>
-      <text x="1090" y="248" text-anchor="middle" font-size="7.5" font-family="Poppins, Arial, sans-serif" letter-spacing="1" fill="#7a6a58">BY HAMZA AWAN</text>
+      <text x="1090" y="225" text-anchor="middle" font-size="18.7" font-style="italic">Mushoor</text>
+      <text x="1090" y="248" text-anchor="middle" font-size="7.5" font-family="Poppins, Arial, sans-serif" letter-spacing="1" fill="#7a6a58">BY HAMZA MUGHAL</text>
       <text x="1090" y="330" text-anchor="middle" font-size="40" fill="#c0703f">C</text>
       <text x="1090" y="370" text-anchor="middle" font-size="15" font-family="Poppins, Arial, sans-serif">Vitamin C</text>
       <text x="1090" y="390" text-anchor="middle" font-size="12" font-family="Poppins, Arial, sans-serif" fill="#7a6a58">Brightening Serum</text>
@@ -80,8 +80,8 @@
     <rect x="-56" y="560" width="112" height="40" rx="9" fill="url(#cap)"/>
     <g text-anchor="middle" font-family="Baskervville, Georgia, serif">
       <circle cy="272" r="17" fill="#f4dfcf"/>
-      <text y="281" font-size="22" font-style="italic" fill="#33503f">R</text>
-      <text y="322" font-size="20" font-style="italic" fill="#1f2620">Rawnaq</text>
+      <text y="281" font-size="22" font-style="italic" fill="#33503f">M</text>
+      <text y="322" font-size="17" font-style="italic" fill="#1f2620">Mushoor</text>
       <text y="372" font-size="15" font-family="Poppins, Arial, sans-serif" fill="#c0703f" font-weight="600">Grapefruit</text>
       <text y="392" font-size="12" font-family="Poppins, Arial, sans-serif" fill="#3a3a36" letter-spacing="1.5">FACE WASH</text>
       <text y="430" font-size="10" font-family="Poppins, Arial, sans-serif" fill="#6b6f68">Refreshes &amp; tones skin</text>
@@ -97,7 +97,7 @@
     <path d="M-16 320v-50a16 16 0 0 1 32 0v50Z" fill="#2a2f2b"/>
     <rect x="-38" y="398" width="76" height="80" rx="5" fill="#fbf6ee"/>
     <g text-anchor="middle" font-family="Baskervville, Georgia, serif">
-      <text y="422" font-size="14" font-style="italic" fill="#33503f">Rawnaq</text>
+      <text y="422" font-size="11.9" font-style="italic" fill="#33503f">Mushoor</text>
       <text y="444" font-size="10" font-family="Poppins, Arial, sans-serif" fill="#1f2620">Niacinamide</text>
       <text y="460" font-size="9" font-family="Poppins, Arial, sans-serif" fill="#6b6f68">10% serum</text>
     </g>
@@ -112,7 +112,7 @@
     <rect x="-40" y="380" width="80" height="120" rx="4" fill="#ffffff" opacity=".92"/>
     <g text-anchor="middle" font-family="Baskervville, Georgia, serif">
       <circle cy="404" r="11" fill="#f4dfcf"/>
-      <text y="410" font-size="14" font-style="italic" fill="#33503f">R</text>
+      <text y="410" font-size="14" font-style="italic" fill="#33503f">M</text>
       <text y="440" font-size="13" font-family="Poppins, Arial, sans-serif" fill="#1f2620" font-weight="600">Retinol</text>
       <text y="458" font-size="10" font-family="Poppins, Arial, sans-serif" fill="#6b6f68">Night serum</text>
       <text y="486" font-size="9" font-family="Poppins, Arial, sans-serif" fill="#6b6f68">30 ml</text>
@@ -124,7 +124,7 @@
     <rect x="-75" y="520" width="150" height="70" rx="12" fill="#f6efe5"/>
     <rect x="-80" y="498" width="160" height="32" rx="8" fill="#c9a24a"/>
     <rect x="-80" y="498" width="160" height="10" rx="5" fill="#e3c578"/>
-    <text y="563" text-anchor="middle" font-family="Baskervville, Georgia, serif" font-size="15" font-style="italic" fill="#33503f">Rawnaq · Night Cream</text>
+    <text y="563" text-anchor="middle" font-family="Baskervville, Georgia, serif" font-size="12.8" font-style="italic" fill="#33503f">Mushoor · Night Cream</text>
   </g>
 
   <!-- grapefruit halves -->

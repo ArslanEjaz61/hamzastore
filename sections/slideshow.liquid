@@ -2,42 +2,63 @@
 <section class="slideshow" data-slideshow data-autoplay="{{ section.settings.autoplay }}" data-speed="{{ section.settings.speed | times: 1000 }}" aria-roledescription="carousel" aria-label="{{ section.settings.label | escape }}">
   <div class="slideshow__track">
     {%- for block in section.blocks -%}
-      {%- assign is_video = false -%}
-      {%- if block.settings.style == 'video' -%}{%- assign is_video = true -%}{%- endif -%}
-      {%- assign default_art = 'hero-' | append: block.settings.default_art | append: '.svg' -%}
-      <div class="slide slide--{{ block.settings.text_position }} slide--{{ block.settings.style }}{% if forloop.first %} is-active{% endif %}" style="--slide-bg: {{ block.settings.bg }}; --slide-fg: {{ block.settings.text_color }}; --slide-overlay: {{ block.settings.overlay | divided_by: 100.0 }};" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ slide_count }}" {% unless forloop.first %}aria-hidden="true"{% endunless %} {{ block.shopify_attributes }}>
-        {%- if is_video -%}
-          {%- assign poster = block.settings.image | default: block.settings.video.preview_image -%}
-        {%- endif -%}
-        <div class="slide__media"{% if is_video %} style="--poster: url('{{ 'hero-bg.jpg' | asset_url }}');"{% endif %}>
+      {%- liquid
+        assign is_video = false
+        assign is_banner = false
+        assign is_full = false
+        if block.settings.style == 'video'
+          assign is_video = true
+          assign is_full = true
+        elsif block.settings.style == 'banner'
+          assign is_banner = true
+          assign is_full = true
+        endif
+        assign default_art = 'hero-' | append: block.settings.default_art | append: '.svg'
+        assign banner_asset = 'hero-' | append: block.settings.banner_art | append: '.jpg'
+        assign img_loading = 'lazy'
+        if forloop.first
+          assign img_loading = 'eager'
+        endif
+        assign blur_url = ''
+        if is_banner
+          if block.settings.image != blank
+            assign blur_url = block.settings.image | image_url: width: 500
+          else
+            assign blur_url = banner_asset | asset_url
+          endif
+        elsif is_video
+          assign blur_url = block.settings.image | default: block.settings.video.preview_image | image_url: width: 500
+        endif
+        assign banner_alt = block.settings.heading | default: block.settings.eyebrow | default: shop.name | escape
+      -%}
+      <div class="slide slide--{{ block.settings.text_position }} slide--{{ block.settings.style }}{% if is_full %} slide--full{% endif %}{% if forloop.first %} is-active{% endif %}" style="--slide-bg: {{ block.settings.bg }}; --slide-fg: {{ block.settings.text_color }}; --slide-overlay: {{ block.settings.overlay | divided_by: 100.0 }};" aria-roledescription="slide" aria-label="{{ forloop.index }} / {{ slide_count }}" {% unless forloop.first %}aria-hidden="true"{% endunless %} {{ block.shopify_attributes }}>
+        <div class="slide__media"{% if is_full and blur_url != blank %} style="--poster: url('{{ blur_url }}');"{% endif %}>
           {%- if is_video -%}
-            <video class="slide__video" muted playsinline preload="{% if forloop.first %}auto{% else %}metadata{% endif %}"{% if slide_count == 1 %} loop{% endif %}{% if forloop.first %} autoplay{% endif %}
-              {% if poster != blank %}poster="{{ poster | image_url: width: 1600 }}"{% else %}poster="{{ 'hero-poster.jpg' | asset_url }}"{% endif %}
-              aria-label="{{ block.settings.heading | default: block.settings.eyebrow | escape }}">
-              {%- if block.settings.video != blank -%}
+            {%- if block.settings.video != blank -%}
+              <video class="slide__video" muted playsinline preload="{% if forloop.first %}auto{% else %}metadata{% endif %}"{% if slide_count == 1 %} loop{% endif %}{% if forloop.first %} autoplay{% endif %}
+                {% if blur_url != blank %}poster="{{ block.settings.image | default: block.settings.video.preview_image | image_url: width: 1600 }}"{% endif %}
+                aria-label="{{ banner_alt }}">
                 {%- for source in block.settings.video.sources -%}
                   {%- if source.format == 'mp4' -%}<source src="{{ source.url }}" type="{{ source.mime_type }}">{%- endif -%}
                 {%- endfor -%}
-              {%- else -%}
-                <source src="{{ 'hero.mp4' | asset_url }}" type="video/mp4">
-              {%- endif -%}
-            </video>
+              </video>
+            {%- endif -%}
+          {%- elsif is_banner -%}
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 2000 | image_tag: class: 'slide__banner-img', sizes: '100vw', widths: '750, 1100, 1500, 2000', loading: img_loading, alt: banner_alt }}
+            {%- else -%}
+              <img class="slide__banner-img" src="{{ banner_asset | asset_url }}" alt="{{ banner_alt }}" width="1344" height="756"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}>
+            {%- endif -%}
           {%- elsif block.settings.image != blank -%}
-            {%- liquid
-              assign img_loading = 'lazy'
-              if forloop.first
-                assign img_loading = 'eager'
-              endif
-            -%}
-            {{ block.settings.image | image_url: width: 2400 | image_tag: class: 'slide__img', sizes: '100vw', widths: '750, 1100, 1500, 1800, 2400', loading: img_loading, alt: block.settings.heading }}
+            {{ block.settings.image | image_url: width: 2400 | image_tag: class: 'slide__img', sizes: '100vw', widths: '750, 1100, 1500, 1800, 2400', loading: img_loading, alt: banner_alt }}
           {%- else -%}
-            <img class="slide__img" src="{{ default_art | asset_url }}" alt="{{ block.settings.heading | escape }}" width="1600" height="700" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+            <img class="slide__img" src="{{ default_art | asset_url }}" alt="{{ banner_alt }}" width="1600" height="700" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
           {%- endif -%}
         </div>
-        {%- if is_video and block.settings.button_link != blank -%}
-          <a class="slide__cover-link" href="{{ block.settings.button_link }}" aria-label="{{ block.settings.button_label | default: block.settings.heading | escape }}"></a>
+        {%- if is_full and block.settings.button_link != blank -%}
+          <a class="slide__cover-link" href="{{ block.settings.button_link }}" aria-label="{{ block.settings.button_label | default: banner_alt | escape }}"></a>
         {%- endif -%}
-        {%- unless is_video -%}
+        {%- unless is_full -%}
         <div class="slide__content container">
           <div class="slide__text">
             {%- if block.settings.eyebrow != blank -%}<p class="eyebrow slide__eyebrow">{{ block.settings.eyebrow }}</p>{%- endif -%}
@@ -76,41 +97,199 @@
   "name": "Slideshow",
   "class": "section-slideshow",
   "settings": [
-    { "type": "text", "id": "label", "label": "Accessible name", "default": "Featured offers" },
-    { "type": "checkbox", "id": "autoplay", "label": "Auto-rotate slides", "default": true },
-    { "type": "range", "id": "speed", "label": "Change slides every", "min": 3, "max": 10, "step": 1, "unit": "s", "default": 6 }
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Accessible name",
+      "default": "Featured offers"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Auto-rotate slides",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Change slides every",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 6
+    }
   ],
   "blocks": [
     {
       "type": "slide",
       "name": "Slide",
       "settings": [
-        { "type": "image_picker", "id": "image", "label": "Image", "info": "2400 x 1050px recommended. For Video style this is the poster shown before the video loads." },
-        { "type": "select", "id": "default_art", "label": "Built-in illustration", "options": [
-          { "value": "1", "label": "Face wash duo (light)" },
-          { "value": "2", "label": "Bundle set (light)" },
-          { "value": "3", "label": "Skincare sale (dark)" }
-        ], "default": "1" },
-        { "type": "select", "id": "style", "label": "Style", "options": [
-          { "value": "classic", "label": "Classic" },
-          { "value": "sale", "label": "Big sale" },
-          { "value": "video", "label": "Video (full banner, no text overlay)" }
-        ], "default": "classic" },
-        { "type": "video", "id": "video", "label": "Video (Video style)", "info": "Optional. Upload via Content → Files. Leave empty to use the bundled hero video." },
-        { "type": "color", "id": "bg", "label": "Background color", "default": "#f8f3ea" },
-        { "type": "color", "id": "text_color", "label": "Text color", "default": "#1f2620" },
-        { "type": "range", "id": "overlay", "label": "Image darkening", "min": 0, "max": 70, "step": 5, "unit": "%", "default": 0 },
-        { "type": "select", "id": "text_position", "label": "Text position", "options": [ { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" } ], "default": "left" },
-        { "type": "text", "id": "eyebrow", "label": "Small text above heading", "default": "Plant-powered skincare" },
-        { "type": "text", "id": "heading", "label": "Heading", "default": "Clean skin starts with nature" },
-        { "type": "header", "content": "Big sale style" },
-        { "type": "text", "id": "deal_before", "label": "Text before number", "default": "up to" },
-        { "type": "text", "id": "big_number", "label": "Big number", "default": "45%" },
-        { "type": "text", "id": "deal_after", "label": "Text after number", "default": "off" },
-        { "type": "header", "content": "Text and button" },
-        { "type": "text", "id": "text", "label": "Text", "default": "Gentle face washes made with rice water, neem and vitamin C." },
-        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop face wash" },
-        { "type": "url", "id": "button_link", "label": "Button link" }
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Banner: 1920 x 1080px (16:9). Video: poster image. Classic: 2400 x 1050px. Leave empty to use the built-in artwork."
+        },
+        {
+          "type": "select",
+          "id": "default_art",
+          "label": "Built-in illustration",
+          "options": [
+            {
+              "value": "1",
+              "label": "Face wash duo (light)"
+            },
+            {
+              "value": "2",
+              "label": "Bundle set (light)"
+            },
+            {
+              "value": "3",
+              "label": "Skincare sale (dark)"
+            }
+          ],
+          "default": "1"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Style",
+          "options": [
+            {
+              "value": "banner",
+              "label": "Full banner (image with its own text)"
+            },
+            {
+              "value": "classic",
+              "label": "Classic (text over image)"
+            },
+            {
+              "value": "sale",
+              "label": "Big sale"
+            },
+            {
+              "value": "video",
+              "label": "Video (Shopify-hosted)"
+            }
+          ],
+          "default": "banner"
+        },
+        {
+          "type": "select",
+          "id": "banner_art",
+          "label": "Built-in banner (Banner style)",
+          "options": [
+            {
+              "value": "mushoor-1",
+              "label": "Mushoor – Watches, skincare & essentials"
+            },
+            {
+              "value": "mushoor-2",
+              "label": "Mushoor – Winter Glow Sale 45% off"
+            }
+          ],
+          "default": "mushoor-1"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video (Video style)",
+          "info": "Upload via Content → Files, then pick it here."
+        },
+        {
+          "type": "color",
+          "id": "bg",
+          "label": "Background color",
+          "default": "#f8f3ea"
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text color",
+          "default": "#1f2620"
+        },
+        {
+          "type": "range",
+          "id": "overlay",
+          "label": "Image darkening",
+          "min": 0,
+          "max": 70,
+          "step": 5,
+          "unit": "%",
+          "default": 0
+        },
+        {
+          "type": "select",
+          "id": "text_position",
+          "label": "Text position",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Small text above heading",
+          "default": "Plant-powered skincare"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Clean skin starts with nature"
+        },
+        {
+          "type": "header",
+          "content": "Big sale style"
+        },
+        {
+          "type": "text",
+          "id": "deal_before",
+          "label": "Text before number",
+          "default": "up to"
+        },
+        {
+          "type": "text",
+          "id": "big_number",
+          "label": "Big number",
+          "default": "45%"
+        },
+        {
+          "type": "text",
+          "id": "deal_after",
+          "label": "Text after number",
+          "default": "off"
+        },
+        {
+          "type": "header",
+          "content": "Text and button"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Gentle face washes made with rice water, neem and vitamin C."
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Shop face wash"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
       ]
     }
   ],
@@ -119,9 +298,20 @@
     {
       "name": "Slideshow",
       "blocks": [
-        { "type": "slide", "settings": { "default_art": "3", "style": "sale", "bg": "#1d2a23", "text_color": "#ffffff", "eyebrow": "Winter glow sale", "heading": "On all skincare", "text": "", "button_label": "Shop the sale" } },
-        { "type": "slide" },
-        { "type": "slide", "settings": { "default_art": "2", "bg": "#efe4d2", "eyebrow": "Bundle & save", "heading": "Your full glow routine, up to 40% off", "text": "Face wash, serum and gel, picked to work together.", "button_label": "Shop bundles" } }
+        {
+          "type": "slide",
+          "settings": {
+            "style": "banner",
+            "banner_art": "mushoor-1"
+          }
+        },
+        {
+          "type": "slide",
+          "settings": {
+            "style": "banner",
+            "banner_art": "mushoor-2"
+          }
+        }
       ]
     }
   ]

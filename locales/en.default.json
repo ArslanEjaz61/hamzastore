@@ -41,7 +41,9 @@
     "pagination": {
       "previous": "Previous page",
       "next": "Next page"
-    }
+    },
+    "whatsapp_chat": "Chat with us",
+    "whatsapp_label": "Chat on WhatsApp"
   },
   "products": {
     "add_to_cart": "Add to cart",
@@ -55,7 +57,8 @@
     "sale_price": "Sale price",
     "quantity": "Quantity",
     "you_may_also_like": "You may also like",
-    "no_products": "No products found in this collection."
+    "no_products": "No products found in this collection.",
+    "order_whatsapp": "Order on WhatsApp"
   },
   "collections": {
     "filter": "Filter",

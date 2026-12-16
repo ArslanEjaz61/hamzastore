@@ -92,6 +92,22 @@
             </button>
           </div>
           <p class="form-error" data-form-error role="alert" hidden></p>
+          {%- if section.settings.show_cod_button -%}
+            <button type="submit" name="checkout" class="btn btn--accent btn--block product-form__cod" data-cod-button{% unless current_variant.available %} disabled{% endunless %}>
+              {% render 'icon', name: 'cash' %} {{ section.settings.cod_label | default: 'Order with Cash on Delivery' }}
+            </button>
+          {%- endif -%}
+          {%- if section.settings.show_whatsapp_order and settings.whatsapp_number != blank -%}
+            {%- liquid
+              assign wa_greeting = settings.whatsapp_message | default: 'Hello!' | url_encode
+              assign wa_title = product.title | url_encode
+              assign wa_link = shop.url | append: product.url | url_encode
+            -%}
+            <a class="btn btn--whatsapp btn--block product-form__wa" data-wa-order target="_blank" rel="noopener"
+               href="https://wa.me/{{ settings.whatsapp_number }}?text={{ wa_greeting }}%0A{{ wa_title }}%0A{{ wa_link }}">
+              {% render 'icon', name: 'whatsapp' %} {{ 'products.order_whatsapp' | t }}
+            </a>
+          {%- endif -%}
           {%- if section.settings.show_dynamic_checkout -%}
             <div class="product-form__buy-now">{{ form | payment_button }}</div>
           {%- endif -%}
@@ -134,7 +150,10 @@
   "name": "Product",
   "settings": [
     { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": false },
-    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show 'Buy it now' button", "default": true },
+    { "type": "checkbox", "id": "show_cod_button", "label": "Show Cash on Delivery order button", "info": "Goes straight to checkout. Turn on Cash on Delivery in Settings → Payments → Manual payment methods.", "default": true },
+    { "type": "text", "id": "cod_label", "label": "Cash on Delivery button text", "default": "Order with Cash on Delivery" },
+    { "type": "checkbox", "id": "show_whatsapp_order", "label": "Show 'Order on WhatsApp' button", "info": "Needs the WhatsApp number in Theme settings → Social media.", "default": true },
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show 'Buy it now' button (Shopify)", "default": false },
     { "type": "text", "id": "perk_1", "label": "Perk 1", "default": "Delivery in 3–5 working days" },
     { "type": "text", "id": "perk_2", "label": "Perk 2", "default": "Cash on Delivery available" },
     { "type": "text", "id": "perk_3", "label": "Perk 3", "default": "Easy 7-day returns" }

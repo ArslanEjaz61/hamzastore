@@ -3,73 +3,31 @@
     "slideshow": {
       "type": "slideshow",
       "blocks": {
-        "slide-video": {
-          "type": "slide",
-          "settings": {
-            "style": "video",
-            "bg": "#f4ece0",
-            "button_label": "Shop bundles",
-            "heading": "Rawnaq by Hamza Awan"
-          }
-        },
-        "slide-sale": {
-          "type": "slide",
-          "settings": {
-            "default_art": "3",
-            "style": "sale",
-            "bg": "#1d2a23",
-            "text_color": "#ffffff",
-            "overlay": 0,
-            "text_position": "left",
-            "eyebrow": "Winter glow sale",
-            "heading": "On all skincare",
-            "deal_before": "up to",
-            "big_number": "45%",
-            "deal_after": "off",
-            "text": "",
-            "button_label": "Shop the sale"
-          }
-        },
         "slide-1": {
           "type": "slide",
           "settings": {
-            "default_art": "1",
-            "bg": "#f8f3ea",
-            "text_position": "left",
-            "eyebrow": "Plant-powered skincare",
-            "heading": "Clean skin starts with nature",
-            "text": "Gentle face washes made with rice water, neem and vitamin C.",
-            "button_label": "Shop face wash",
-            "style": "classic",
-            "text_color": "#1f2620",
-            "overlay": 0
+            "style": "banner",
+            "banner_art": "mushoor-1",
+            "heading": "Mushoor by Hamza Mughal – Watches, skincare & essentials"
           }
         },
         "slide-2": {
           "type": "slide",
           "settings": {
-            "default_art": "2",
-            "bg": "#efe4d2",
-            "text_position": "left",
-            "eyebrow": "Bundle & save",
-            "heading": "Your full glow routine, up to 40% off",
-            "text": "Face wash, serum and gel, picked to work together.",
-            "button_label": "Shop bundles",
-            "style": "classic",
-            "text_color": "#1f2620",
-            "overlay": 0
+            "style": "banner",
+            "banner_art": "mushoor-2",
+            "heading": "Winter Glow Sale – up to 45% off on all skincare",
+            "button_label": "Shop the sale"
           }
         }
       },
       "block_order": [
-        "slide-video",
-        "slide-sale",
         "slide-1",
         "slide-2"
       ],
       "settings": {
         "autoplay": true,
-        "speed": 6
+        "speed": 7
       }
     },
     "trust": {

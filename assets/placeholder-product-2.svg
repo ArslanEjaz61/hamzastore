@@ -12,7 +12,7 @@
   <path d="M250 165q6 150 8 285" stroke="#fff" stroke-opacity=".18" stroke-width="10" stroke-linecap="round" fill="none"/>
   <g fill="#f8f3ea" text-anchor="middle">
     <path d="M300 195c6 6 9 11 9 15a9 9 0 0 1-18 0c0-4 3-9 9-15Z"/>
-    <text x="300" y="255" font-family="Baskervville, Georgia, serif" font-size="20" letter-spacing="2.4">RAWNAQ</text>
+    <text x="300" y="255" font-family="Baskervville, Georgia, serif" font-size="17" letter-spacing="1.7">MUSHOOR</text>
     <rect x="262" y="268" width="76" height="1.5" opacity=".6"/>
     <text x="300" y="300" font-family="Poppins, Arial, sans-serif" font-size="14">Vitamin C</text>
     <text x="300" y="322" font-family="Poppins, Arial, sans-serif" font-size="12" letter-spacing="2" opacity=".8">FACE WASH</text>

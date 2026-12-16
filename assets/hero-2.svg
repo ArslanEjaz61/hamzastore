@@ -47,7 +47,7 @@
     <path d="M980 300v-38a20 20 0 0 1 40 0v38Z" fill="#33503f"/>
     <rect x="960" y="395" width="80" height="100" rx="6" fill="#f8f3ea"/>
     <g text-anchor="middle" fill="#33503f" font-family="Baskervville, Georgia, serif">
-      <text x="1000" y="428" font-size="11.5" letter-spacing="1.2">RAWNAQ</text>
+      <text x="1000" y="428" font-size="9.8" letter-spacing="0.8">MUSHOOR</text>
       <text x="1000" y="452" font-size="11" font-family="Poppins, Arial, sans-serif">Glow Serum</text>
       <text x="1000" y="476" font-size="9" font-family="Poppins, Arial, sans-serif" opacity=".7">30 ml</text>
     </g>
@@ -62,7 +62,7 @@
     <path d="M1128 210q5 140 6 270" stroke="#fff" stroke-opacity=".18" stroke-width="9" stroke-linecap="round" fill="none"/>
     <g fill="#f8f3ea" text-anchor="middle" font-family="Baskervville, Georgia, serif">
       <path d="M1170 240c6 6 9 11 9 15a9 9 0 0 1-18 0c0-4 3-9 9-15Z"/>
-      <text x="1170" y="296" font-size="19" letter-spacing="2.2">RAWNAQ</text>
+      <text x="1170" y="296" font-size="16.1" letter-spacing="1.5">MUSHOOR</text>
       <text x="1170" y="336" font-size="12.5" font-family="Poppins, Arial, sans-serif">Neem &amp; Tea Tree</text>
       <text x="1170" y="358" font-size="11" font-family="Poppins, Arial, sans-serif" letter-spacing="2" opacity=".8">FACE WASH</text>
     </g>
@@ -74,7 +74,7 @@
     <rect x="1258" y="398" width="154" height="42" rx="10" fill="url(#t2)"/>
     <rect x="1258" y="430" width="154" height="6" fill="#a1572f" opacity=".6"/>
     <g text-anchor="middle" fill="#33503f" font-family="Baskervville, Georgia, serif">
-      <text x="1335" y="482" font-size="17" letter-spacing="3">RAWNAQ</text>
+      <text x="1335" y="482" font-size="14.4" letter-spacing="2.1">MUSHOOR</text>
       <text x="1335" y="506" font-size="11" font-family="Poppins, Arial, sans-serif">Rose Face Gel</text>
     </g>
   </g>
