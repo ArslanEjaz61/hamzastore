@@ -73,110 +73,6 @@
         "t4"
       ]
     },
-    "bundles": {
-      "type": "featured-collection",
-      "settings": {
-        "title": "Exclusive Bundles",
-        "subtitle": "Complete routines at a better price.",
-        "limit": 4,
-        "layout": "grid",
-        "tinted": false,
-        "show_view_all": true
-      }
-    },
-    "promo": {
-      "type": "image-banner",
-      "settings": {
-        "image_position": "left",
-        "bg": "#ece4d6"
-      }
-    },
-    "best-sellers": {
-      "type": "featured-collection",
-      "settings": {
-        "title": "Best Sellers",
-        "subtitle": "The face washes everyone keeps coming back to.",
-        "limit": 8,
-        "layout": "grid",
-        "tinted": false,
-        "show_view_all": true
-      }
-    },
-    "community": {
-      "type": "featured-collection",
-      "settings": {
-        "title": "Loved by the Community",
-        "limit": 8,
-        "layout": "carousel",
-        "tinted": true,
-        "show_view_all": false
-      }
-    },
-    "values": {
-      "type": "brand-values",
-      "blocks": {
-        "v1": {
-          "type": "value",
-          "settings": {
-            "icon": "rabbit",
-            "title": "Cruelty Free",
-            "text": "Never tested on animals."
-          }
-        },
-        "v2": {
-          "type": "value",
-          "settings": {
-            "icon": "drop",
-            "title": "Sulphate Free",
-            "text": "Cleans without the squeak."
-          }
-        },
-        "v3": {
-          "type": "value",
-          "settings": {
-            "icon": "flask",
-            "title": "Paraben Free",
-            "text": "No harsh preservatives."
-          }
-        },
-        "v4": {
-          "type": "value",
-          "settings": {
-            "icon": "heart-leaf",
-            "title": "Non Toxic",
-            "text": "Safe for daily use."
-          }
-        },
-        "v5": {
-          "type": "value",
-          "settings": {
-            "icon": "recycle",
-            "title": "Recyclable",
-            "text": "Bottles you can recycle."
-          }
-        },
-        "v6": {
-          "type": "value",
-          "settings": {
-            "icon": "leaf",
-            "title": "Plant Based",
-            "text": "Botanical actives first."
-          }
-        }
-      },
-      "block_order": [
-        "v1",
-        "v2",
-        "v3",
-        "v4",
-        "v5",
-        "v6"
-      ],
-      "settings": {
-        "title": "Find your perfect match",
-        "subtitle": "What goes into every bottle, and what never does."
-      }
-    },
     "faq": {
       "type": "faq",
       "blocks": {
@@ -200,84 +96,16 @@
             "question": "What is your return policy?",
             "answer": "<p>Unused items in their original packaging can be returned within 7 days of delivery. Contact us with your order number to start a return.</p>"
           }
-        },
-        "q4": {
-          "type": "question",
-          "settings": {
-            "question": "Which face wash is right for my skin?",
-            "answer": "<p>Neem &amp; tea tree suits oily and acne-prone skin, rice water suits dull or uneven skin, and vitamin C suits tired skin that needs a brighter look.</p>"
-          }
         }
       },
       "block_order": [
         "q1",
         "q2",
-        "q3",
-        "q4"
+        "q3"
       ],
       "settings": {
         "title": "Frequently asked questions",
         "subtitle": "Everything you need to know about ordering."
-      }
-    },
-    "circles": {
-      "type": "collection-circles",
-      "blocks": {
-        "c1": {
-          "type": "circle",
-          "settings": {
-            "label": "Oily & acne",
-            "bg": "#efeae0"
-          }
-        },
-        "c2": {
-          "type": "circle",
-          "settings": {
-            "label": "Dull skin",
-            "bg": "#f1ebdd"
-          }
-        },
-        "c3": {
-          "type": "circle",
-          "settings": {
-            "label": "Dark spots",
-            "bg": "#ecefe6"
-          }
-        },
-        "c4": {
-          "type": "circle",
-          "settings": {
-            "label": "Dry skin",
-            "bg": "#e9e6e0"
-          }
-        },
-        "c5": {
-          "type": "circle",
-          "settings": {
-            "label": "For men",
-            "bg": "#efeae0"
-          }
-        },
-        "c6": {
-          "type": "circle",
-          "settings": {
-            "label": "Bundles",
-            "bg": "#f1ebdd",
-            "badge": "40% Off"
-          }
-        }
-      },
-      "block_order": [
-        "c1",
-        "c2",
-        "c3",
-        "c4",
-        "c5",
-        "c6"
-      ],
-      "settings": {
-        "title": "Shop by concern",
-        "subtitle": "Find the routine your skin is asking for."
       }
     },
     "marquee": {
@@ -331,13 +159,7 @@
   "order": [
     "slideshow",
     "marquee",
-    "circles",
-    "bundles",
-    "promo",
-    "best-sellers",
     "trust",
-    "community",
-    "values",
     "faq"
   ]
 }
